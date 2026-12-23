@@ -56,8 +56,10 @@ svg{display:block}[hidden]{display:none!important}
 @media(max-width:599px){.page{display:block}.stage{min-height:0}.stage>svg,.view{flex:none;height:clamp(290px,64vw,480px)}.txt{max-width:none}.top button{padding:6px 12px}}
 @media(max-width:480px){.eater .got{width:50px!important;height:50px!important}.grow span{font-size:13px}.foot button{padding:6px 12px}}
 #holder{display:contents}.menus{flex:1;display:flex;gap:8px}.top .menus select{flex:0 1 330px;width:auto;max-width:none;text-overflow:ellipsis}.top .menus #chap{flex-basis:410px}.top .menus #toc{flex-basis:290px}#toc:not([hidden]){animation:menu .3s}@keyframes menu{from{opacity:0;transform:translateX(-14px)}}@media(max-width:599px){.top{flex-wrap:wrap}.menus{order:3;flex:1 0 100%}.top .menus #chap,.top .menus #toc{flex:1 1 0}#notesb{margin-left:auto}}#homeb{background:#ffd23f;color:#17312a}
-.q.done{gap:calc(9px*var(--f,1));padding:clamp(10px,1.8vw,22px)}.q.done .o:disabled:not(.r):not(.mine){display:none}.q.done .o.r::before{content:"✓ "}.q.done .o.w::before{content:"✗ "}.q.done #qx{min-height:0!important;font-weight:700;font-size:calc(19px*var(--f,1));line-height:1.35}.q.done h3{font-size:calc(clamp(18px,1.9vw,23px)*var(--f,1))}#qp{background:#eaf7fc;border:4px solid #4a2a1f;border-radius:20px;overflow:hidden;animation:why .5s cubic-bezier(.3,1.5,.6,1)}#qp>svg{width:100%!important;height:auto!important;aspect-ratio:600/250;max-height:calc(300px*var(--f,1));margin:0 auto}#qp svg svg{width:auto;height:auto}@media(min-width:600px){.q.done{grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;max-width:640px}.q.done>*{grid-column:span 6}.q.done.two .o{grid-column:span 3;height:100%}.q.done #qx{grid-column:span 4}.q.done #qn{grid-column:span 2;padding:6px 8px}}@media(min-width:600px) and (max-height:640px){#quiz .stage{padding:10px!important}.q.done{padding:8px 16px}.q.done>p:first-child{display:none}}/* the quiz takes most of the page; the summary is small */
-@media(min-width:600px){#quiz{grid-template-columns:minmax(0,3.4fr) minmax(0,1fr)!important}#quiz .txt{padding:14px;gap:10px;max-width:none;align-self:center}#quiz .txt h2{font-size:clamp(17px,1.7vw,23px)}#quiz .learn{gap:7px}#quiz .learn li{font:600 clamp(12.5px,1.12vw,15px)/1.32 Andika,sans-serif;padding:7px 11px;border-radius:11px}#quiz #sum{font-size:12px;line-height:1.35;min-height:0;padding:7px 11px}#quiz #reset{font-size:12.5px;padding:4px 10px;min-height:40px}.notes #quiz{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}#quiz .stage{padding:14px!important}#quiz .q{max-width:900px;padding:calc(26px*var(--f,1)) calc(34px*var(--f,1))}#quiz .q h3{font-size:calc(clamp(24px,2.7vw,36px)*var(--f,1))}#quiz .q .o{font-size:calc(clamp(18px,1.9vw,25px)*var(--f,1));padding:calc(12px*var(--f,1)) 20px}#quiz .q #qn{font-size:calc(19px*var(--f,1))}#quiz .q.done{max-width:860px;padding:calc(16px*var(--f,1)) calc(24px*var(--f,1))}#quiz .q.done h3{font-size:calc(clamp(20px,2.1vw,28px)*var(--f,1))}#quiz .q.done .o{font-size:calc(clamp(16px,1.6vw,21px)*var(--f,1));padding:6px 16px}#quiz .q.done #qx{font-size:calc(clamp(18px,1.75vw,24px)*var(--f,1))}#quiz #qp>svg{max-height:calc(52vh*var(--f,1))}}
+.q.done{gap:calc(9px*var(--f,1));padding:clamp(10px,1.8vw,22px)}.q.done .o:disabled:not(.r):not(.mine){display:none}.q.done .o.r::before{content:"✓ "}.q.done .o.w::before{content:"✗ "}.q.done #qx{min-height:0!important;font-weight:700;font-size:calc(19px*var(--f,1));line-height:1.35}.q.done h3{font-size:calc(clamp(18px,1.9vw,23px)*var(--f,1))}#qp{background:#eaf7fc;border:4px solid #4a2a1f;border-radius:20px;overflow:hidden;animation:why .5s cubic-bezier(.3,1.5,.6,1)}#qp>svg{width:100%!important;height:auto!important;aspect-ratio:600/250;max-height:calc(300px*var(--f,1));margin:0 auto}#qp svg svg{width:auto;height:auto}@media(min-width:600px){.q.done{grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;max-width:640px}.q.done>*{grid-column:span 6}.q.done.two .o{grid-column:span 3;height:100%}.q.done #qx{grid-column:span 4}.q.done #qn{grid-column:span 2;padding:6px 8px}}@media(min-width:600px) and (max-height:640px){#quiz .stage{padding:10px!important}.q.done{padding:8px 16px}.q.done>p:first-child{display:none}}#quiz .learn li>svg{width:100%;height:auto;aspect-ratio:240/84;max-height:12vh;margin:0 auto calc(3px*var(--f,1))}#quiz .learn li>svg svg{width:auto;height:auto}@media(max-width:599px){#quiz .learn li>svg{max-height:110px}}
+#quiz .learn li:first-child:nth-last-child(4)>svg,#quiz .learn li:first-child:nth-last-child(4)~li>svg{max-height:8.4vh}@media(max-height:620px) and (min-width:600px){#quiz .learn li>svg{max-height:9vh}#quiz .learn li:first-child:nth-last-child(4)>svg,#quiz .learn li:first-child:nth-last-child(4)~li>svg{max-height:7.2vh}#quiz .learn li{padding:3px 8px;border-width:2px}#quiz #sum{padding:4px 8px}#quiz .learn~button,#quiz #sum~button,#quiz #sum~* button{font-size:12px!important;padding:5px 10px!important;min-height:32px!important}#quiz .learn{gap:5px}}
+/* the quiz takes most of the page; the summary is small */
+@media(min-width:600px){#quiz{grid-template-columns:minmax(0,3.4fr) minmax(0,1fr)!important}#quiz .txt{padding:14px;gap:10px;max-width:none;align-self:center}#quiz .txt h2{font-size:clamp(17px,1.7vw,23px)}#quiz .learn{gap:7px}#quiz .learn li{font:600 calc(clamp(12.5px,1.12vw,15px)*var(--f,1))/1.3 Andika,sans-serif;padding:calc(6px*var(--f,1)) 9px;border-radius:12px;background:#fff;color:#17312a;border:3px solid #cfe6c0}#quiz #sum{font-size:calc(12px*var(--f,1));line-height:1.35;min-height:0;padding:7px 11px}#quiz #reset{font-size:12.5px;padding:4px 10px;min-height:40px}.notes #quiz{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}#quiz .stage{padding:14px!important}#quiz .q{max-width:900px;padding:calc(26px*var(--f,1)) calc(34px*var(--f,1))}#quiz .q h3{font-size:calc(clamp(24px,2.7vw,36px)*var(--f,1))}#quiz .q .o{font-size:calc(clamp(18px,1.9vw,25px)*var(--f,1));padding:calc(12px*var(--f,1)) 20px}#quiz .q #qn{font-size:calc(19px*var(--f,1))}#quiz .q.done{max-width:860px;padding:calc(16px*var(--f,1)) calc(24px*var(--f,1))}#quiz .q.done h3{font-size:calc(clamp(20px,2.1vw,28px)*var(--f,1))}#quiz .q.done .o{font-size:calc(clamp(16px,1.6vw,21px)*var(--f,1));padding:6px 16px}#quiz .q.done #qx{font-size:calc(clamp(18px,1.75vw,24px)*var(--f,1))}#quiz #qp>svg{max-height:calc(52vh*var(--f,1))}}
 @keyframes why{from{transform:scale(.8);opacity:0}}
 </style>
 <style>
@@ -1419,7 +1421,28 @@ TRI=(a)=>a.map(([k,t,ok,s=120],i)=>{const x=104+i*196;return BX(x-92,14,184,222,
 wat=(x,y,w,h)=>`<path d="M${x} ${y}q${w/12}-7 ${w/6} 0t${w/6} 0 ${w/6} 0 ${w/6} 0 ${w/6} 0 ${w/6} 0V${y+h}H${x}Z" fill="#8fd0fb" fill-opacity=".85" stroke="${OUT}" stroke-width="3.5"/>`,
 drops=(x,y,w,n=8)=>[...Array(n)].map((_,i)=>e(x+(i*.618%1)*w,y+(i*.37%1)*60,3.5,8,'#4f9fdd')).join(''),
 two=(a,b)=>BX(8,14,284,222)+BX(308,14,284,222)+a+b;
-return{1:[
+/* small pictures for the summary, 240 x 84 */
+const row=(ks,z,ar,y=0)=>{const n=ks.length,w=240/n;return ks.map((k,i)=>{const q=z[i]??z[0],x=w*i+w/2;return A(k,x-q/2,78-q+y,q)+(ar&&i<n-1?AR(w*(i+1)-10,48,w*(i+1)+11):'')}).join('')},
+/* stages in a line: arrows sit only in the gaps */
+line=(ks,z)=>{const n=ks.length,gap=(236-z.reduce((a,b)=>a+b))/(n-1);let x=2;return ks.map((k,i)=>{const o=A(k,x,(84-z[i])/2,z[i]);x+=z[i];const m=x+gap/2,l=Math.min(gap-6,26)/2;x+=gap;return o+(i<n-1?`<path d="M${m-l} 38h${l}v-7l${l} 11l${-l} 11v-7h${-l}Z" fill="#ff8fa8" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/>`:'')}).join('')},
+half=(a,b)=>`<path d="M120 6V78" stroke="#8fb79a" stroke-width="3" stroke-dasharray="6 6"/>`+a+b,
+loop=(ks,z)=>['M62 40Q72 18 96 14','M144 14Q160 16 168 28','M164 74Q120 88 78 74'].map((d,i)=>{const[x,y,a]=[[96,14,-10],[168,28,50],[78,74,196]][i];return`<path d="${d}" fill="none" stroke="${OUT}" stroke-width="10" stroke-linecap="round"/><g transform="translate(${x} ${y}) rotate(${a})"><path d="M-3-10L11 0L-3 10Z" fill="#ff8fa8" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/></g><path d="${d}" fill="none" stroke="#ff8fa8" stroke-width="5" stroke-linecap="round"/>`}).join('')+[[34,56],[121,26],[208,51]].map(([x,y],i)=>A(ks[i],x-z[i]/2,y-z[i]/2,z[i])).join(''),
+clouds=(x,y,k)=>G(x,y,k,ink(p('M0 0C-34 0-36-36-8-38C-6-72 48-78 58-46C76-60 104-46 98-26C126-24 122 4 98 2Z','#fff'),6)),
+SUM={1:[()=>half(A('cat',4,14,56)+A('fern',58,12,58),A('robot',128,12,58)+A('ball',188,32,44))+OK(20,14,.55)+NO(228,14,.55),
+()=>A('droplet',12,14,58)+A('bread',88,10,64)+clouds(180,58,.44)+`<path d="M168 70h40M180 79h44" stroke="#6cb8ee" stroke-width="4.5" stroke-linecap="round"/>`,
+()=>A('sunyoung',-8,38,40)+`<path d="M29 54h8v-6l9 10l-9 10v-6h-8Z" fill="#ff8fa8" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/>`+A('sunadult',38,6,72)+G(136,46,.36,`<g transform="rotate(18)">${rope('M-96 30Q-20 10 92 0',8,'#8ccf6a',5)}${[...Array(6)].map((_,i)=>{const t=i/5,X=-70+t*150,Y=24-t*22;return put(X,Y,-22,leafS(50,12,'#97cf72',5))+`<g transform="translate(${X} ${Y}) rotate(12)">${leafS(50,12,'#76b858',5)}</g>`}).join('')}</g>`)+A('hand',142,2,34)+A('whitehen',176,18,44)+A('ychick',212,48,28)],
+2:[()=>half(A('cat',6,16,54)+A('rabbit',60,12,58),A('pflower',126,12,56)+A('fern',182,12,56)),
+()=>row(['fern','parrot','mush','rod'],[56]),()=>row(['frog','parrot','goldfish','ant','cat','lizard'],[38],0,-14)],
+3:[()=>['chair','pot','vase','boots','glassc','bottle','sweater'].map((k,i)=>A(k,2+i*34,i%2?38:4,40)).join(''),
+()=>['trolley','boots','umbrella','wspoon','glasses'].map((k,i)=>A(k,2+i*48,i==4?26:18,44)).join(''),
+()=>half(drops(18,8,86,7)+A('umbrella',34,16,62),A('sweater',150,22,58)+drops(138,8,82,7))+OK(20,66,.6)+NO(228,66,.6)],
+4:[()=>loop(['mseed','myoung','mtree'],[30,42,66]),()=>line(['mseed','myoung','mtree'],[30,50,76]),()=>line(['rare','sunseed','regrow'],[66,24,76])],
+5:[()=>loop(['nestegg','ychick','whitehen'],[42,38,62]),()=>line(['frogeggs','tadpole','frog'],[38,46,72]),()=>line(['leafegg','caterpillar','chrysalis','butterfly'],[34,42,40,46])],
+6:[()=>half(G(36,26,.62,barS(92,40,'S'))+A('nail',62,14,48),G(156,26,.62,barS(92,40,'S'))+A('wire',194,34,42))+OK(36,66,.6)+NO(156,66,.6),
+()=>G(120,24,1,barS(190,34))+[...Array(6)].map((_,i)=>clipS(38+(i-2.5)*4,38,(i-2.5)*17,.66)+clipS(202+(i-2.5)*4,38,(i-2.5)*17,.66)).join(''),
+()=>half(G(30,54,1,barS(46,24,'S',0,3.5))+G(86,54,1,barS(46,24,'S',0,3.5))+AR(14,20,42,20,'#97cf72')+AR(104,20,76,20,'#97cf72'),G(150,54,1,barS(46,24,'S',0,3.5))+G(210,54,1,barS(46,24,'N',0,3.5))+AR(168,20,140,20)+AR(194,20,222,20)),
+()=>G(64,44,.4,compS(92,0))+T(152,50,'=',30)+`<path d="M198 2V14" stroke="${OUT}" stroke-width="3"/>`+G(198,44,1,`<g transform="rotate(90)">${barS(62,22,'N',0,3.5)}</g>`)]};
+return{sum:SUM,1:[
 ()=>two(A('cat',26,44,110)+A('rabbit',150,40,116)+L(150,206,'Animals'),A('pflower',330,38,116)+A('fern',456,38,116)+L(450,206,'Plants'))+T(150,40,'alike',20,'#b3124a')+T(450,40,'alike',20,'#b3124a'),
 ()=>two(G(150,176,.26,wiltS(1,0,0))+L(150,210,'Dry soil',0),G(450,176,.26,wiltS(0,0,1))+L(450,210,'Has water',1)+OK(570,36))+AR(256,96,344,96,'#6cb8ee')+A('droplet',278,34,48),
 ()=>BX(8,14,584,222,'#eaf7fc')+A('sun',36,20,120)+[0,1,2].map(i=>AR(150+i*14,76+i*34,284+i*8,92+i*30,'#ffd45e')).join('')+A('plant',300,30,168)+L(98,170,'Light')+L(384,212,'Makes its own food',1),
@@ -1703,7 +1726,7 @@ $('q').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('
 quizDraw();
 $('reset').onclick=()=>{S.done=[];S.page=0;keep();found=new Set;spotDraw();tell('spotfb','Living things found: 0 of 7');place={live:{},power:{},own:{}};set='live';view='pics';shots=[];sortDraw();tell('sortfb','Start with any picture you like.');W={day:1,m:.9,dry:0,wilted:0,dead:0};wv=0;$('nextday').textContent='Next day';waterDraw();tell('waterfb','Day 1. The soil is damp and the plant stands upright.');fed={};foodDraw();tell('foodfb','Who needs what?');$('alt').value=0;airDraw();on=0;orderDraw();tell('growfb','Which one comes first?');growStop();gk='plant';$('growbg').innerHTML=soil();gs=gv=0;growDraw();growUI();tried=new Set;rk='eye';respShow();yd=new Set;yk='cat';youngDraw();tell('youngfb','How does this cat reproduce?');open={robot:[],mushroom:[],candle:[],virus:[]};solved=new Set;ck='robot';caseDraw();caseTell();qi=qs=0;quizDraw();progress();go(0)};
 progress();setNotes();
-go(env.page??S.page,true);bookRO.observe(book);
+document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHTML;li.innerHTML=`<svg viewBox="0 0 240 84" aria-hidden="true">${WHY.sum[env.n][i]()}</svg><span>${h}</span>`});go(env.page??S.page,true);bookRO.observe(book);
 }
 /* ================= CHAPTER 2 ================= */
 function chapter2(env){
@@ -1915,7 +1938,7 @@ $('q').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('
 quizDraw();
 $('reset').onclick=()=>{S.done=[];S.page=0;keep();resets.forEach(f=>f());qi=qs=0;quizDraw();progress();go(0)};
 resets.forEach(f=>f());progress();setNotes();
-go(env.page??S.page,true);bookRO.observe(book);
+document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHTML;li.innerHTML=`<svg viewBox="0 0 240 84" aria-hidden="true">${WHY.sum[env.n][i]()}</svg><span>${h}</span>`});go(env.page??S.page,true);bookRO.observe(book);
 }
 /* ================= CHAPTER 3 ================= */
 function chapter3(env){
@@ -2127,7 +2150,7 @@ $('q').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('
 quizDraw();
 $('reset').onclick=()=>{S.done=[];S.page=0;keep();resets.forEach(f=>f());qi=qs=0;quizDraw();progress();go(0)};
 resets.forEach(f=>f());progress();setNotes();
-go(env.page??S.page,true);bookRO.observe(book);
+document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHTML;li.innerHTML=`<svg viewBox="0 0 240 84" aria-hidden="true">${WHY.sum[env.n][i]()}</svg><span>${h}</span>`});go(env.page??S.page,true);bookRO.observe(book);
 }
 /* ================= CHAPTER 4 ================= */
 function chapter4(env){
@@ -2303,7 +2326,7 @@ $('q').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('
 quizDraw();
 $('reset').onclick=()=>{S.done=[];S.page=0;keep();resets.forEach(f=>f());qi=qs=0;quizDraw();progress();go(0)};
 resets.forEach(f=>f());progress();setNotes();
-go(env.page??S.page,true);bookRO.observe(book);
+document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHTML;li.innerHTML=`<svg viewBox="0 0 240 84" aria-hidden="true">${WHY.sum[env.n][i]()}</svg><span>${h}</span>`});go(env.page??S.page,true);bookRO.observe(book);
 }
 /* ================= CHAPTER 5 ================= */
 function chapter5(env){
@@ -2587,7 +2610,7 @@ $('q').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('
 quizDraw();
 $('reset').onclick=()=>{S.done=[];S.page=0;keep();resets.forEach(f=>f());qi=qs=0;quizDraw();progress();go(0)};
 resets.forEach(f=>f());progress();setNotes();
-go(env.page??S.page,true);bookRO.observe(book);
+document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHTML;li.innerHTML=`<svg viewBox="0 0 240 84" aria-hidden="true">${WHY.sum[env.n][i]()}</svg><span>${h}</span>`});go(env.page??S.page,true);bookRO.observe(book);
 }
 /* ================= CHAPTER 6 ================= */
 function chapter6(env){
@@ -2782,7 +2805,7 @@ $('q').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('
 quizDraw();
 $('reset').onclick=()=>{S.done=[];S.page=0;keep();resets.forEach(f=>f());qi=qs=0;quizDraw();progress();go(0)};
 resets.forEach(f=>f());progress();setNotes();
-go(env.page??S.page,true);bookRO.observe(book);
+document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHTML;li.innerHTML=`<svg viewBox="0 0 240 84" aria-hidden="true">${WHY.sum[env.n][i]()}</svg><span>${h}</span>`});go(env.page??S.page,true);bookRO.observe(book);
 }
 
 /* ---------- home page and moving between chapters ---------- */
