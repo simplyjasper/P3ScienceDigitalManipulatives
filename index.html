@@ -14,6 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>P3 Science Digital Manipulatives</title>
 <meta name="description" content="An interactive Primary 3 science book: living and non-living things, classification of living things, diversity of materials, life cycles of plants, life cycles of animals, properties of magnets, and making and using magnets. Made for an iPad held sideways.">
+<script>{let on=false;try{on=localStorage.getItem('p3-motion')=='on'}catch{}self.LESSMOTION=matchMedia('(prefers-reduced-motion:reduce)').matches;if(LESSMOTION&&!on)document.documentElement.classList.add('calm')}</script>
 <style>
 :root{color-scheme:light dark;--page:light-dark(#ffffff,#12261d);--ink:light-dark(#17312a,#eef7ee);--soft:light-dark(#e6f4dc,#1f3d2e);--bar:#2f7d5b;--pink:#e0457b;--line:light-dark(#b9d3b0,#3c604d);--art:#17312a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -27,7 +28,8 @@ button{cursor:pointer;border:0;min-height:44px;border-radius:12px;padding:6px 16
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 svg{display:block}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
+#motionb{white-space:nowrap}:root.calm #motionb{background:var(--pink)}@media(max-width:599px){.top:has(#homeb:not([hidden])) #motionb{display:none}}
 
 .top{background:var(--bar);color:#fff;display:flex;gap:8px;align-items:center;padding:6px 16px}
 .top label{flex:1}.top select{background:#fff;color:#17312a;border:0;border-radius:10px;min-height:44px;padding:0 10px;font-size:16px;font-weight:700;width:100%;max-width:340px}
@@ -77,7 +79,7 @@ svg{display:block}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header class="top"><button id="homeb" hidden>Home</button><div class="menus"><select id="chap" aria-label="Choose a chapter"></select><select id="toc" aria-label="Choose a page" hidden></select></div><button id="notesb" aria-pressed="false" hidden>Teacher notes</button></header>
+<header class="top"><button id="homeb" hidden>Home</button><div class="menus"><select id="chap" aria-label="Choose a chapter"></select><select id="toc" aria-label="Choose a page" hidden></select></div><button id="motionb" hidden></button><button id="notesb" aria-pressed="false" hidden>Teacher notes</button></header>
 <div id="holder"></div>
 <template id="homet">
 <style>
@@ -1095,7 +1097,7 @@ html,body{overscroll-behavior:none}
 #shapestray .tile.word{font-size:16px;padding:6px 14px}
 .ctl .r2{background:#d81e5b}
 #fair .tile.word{font-size:max(14px,calc(19px*var(--f,1)))}#fair .bin .in{gap:9px}#fair .bin .in span{font-size:max(13px,calc(18px*var(--f,1)));border:3px solid #17312a;padding:calc(9px*var(--f,1)) 8px}
-.flow{animation:flow .7s linear infinite}@keyframes flow{to{stroke-dashoffset:-48}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.flow{animation:flow .7s linear infinite}@keyframes flow{to{stroke-dashoffset:-48}}
 #strokeart{touch-action:none}#strokeart .grab{cursor:grab}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.big3 button{font-size:16px;line-height:1.2;padding:8px 6px}
 .pickrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%}.pickrow b{min-width:88px;text-align:right}.pickrow button{font-size:15.5px;padding:6px 12px;min-height:44px}
@@ -1750,7 +1752,7 @@ function MIMQ(f){const x=f?400:150;return G(x,f?116:112,1,`<g transform="rotate(
 function chapter1(env){
 const{requestAnimationFrame,setTimeout,addEventListener,ResizeObserver,MutationObserver}=env;
 
-const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=document.documentElement.classList.contains('calm');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 /* ---------- pictures: cartoon cut-outs in a/, everything else drawn by toon.js ---------- */
 const CUT={cat:1,rabbit:1,butterfly:1,mushroom:1,flower:'pflower',hib:'pflower',kite:1,girl:1,girlup:'girl'};
@@ -1963,7 +1965,7 @@ document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHT
 function chapter2(env){
 const{requestAnimationFrame,setTimeout,addEventListener,ResizeObserver,MutationObserver}=env;
 
-const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=document.documentElement.classList.contains('calm');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 /* ---------- pictures: cartoon cut-outs in a/, everything else drawn by toon.js ---------- */
 const CUT={};'cat rabbit butterfly girl frog parrot goldfish turtle lion penguin elephant monkey lizard bat mushroom'.split(' ').forEach(k=>CUT[k]=1);
@@ -2175,7 +2177,7 @@ document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHT
 function chapter3(env){
 const{requestAnimationFrame,setTimeout,addEventListener,ResizeObserver,MutationObserver}=env;
 
-const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=document.documentElement.classList.contains('calm');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 /* ---------- pictures: cartoon cut-outs in a/, everything else drawn by toon.js ---------- */
 const CUT={};'girl chair pot vase boots sweater bottle car umbrella bag guitar'.split(' ').forEach(k=>CUT[k]=1);
@@ -2387,7 +2389,7 @@ document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHT
 function chapter4(env){
 const{requestAnimationFrame,setTimeout,addEventListener,ResizeObserver,MutationObserver}=env;
 
-const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=document.documentElement.classList.contains('calm');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 /* ---------- pictures: cartoon cut-outs in a/, everything else drawn by toon.js ---------- */
 const CUT={};'girl boy cat butterfly mango mcut mseed mtree myoung ramb soy soys soyy'.split(' ').forEach(k=>CUT[k]=1);
@@ -2563,7 +2565,7 @@ document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHT
 function chapter5(env){
 const{requestAnimationFrame,setTimeout,addEventListener,ResizeObserver,MutationObserver}=env;
 
-const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=document.documentElement.classList.contains('calm');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 /* ---------- pictures: cartoon cut-outs in a/, everything else drawn by toon.js ---------- */
 const CUT={};'girl boy butterfly frog whitehen ychick caterpillar chrysalis beetle mealworm bpupa'.split(' ').forEach(k=>CUT[k]=1);
@@ -2847,7 +2849,7 @@ document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHT
 function chapter6(env){
 const{requestAnimationFrame,setTimeout,addEventListener,ResizeObserver,MutationObserver}=env;
 
-const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=document.documentElement.classList.contains('calm');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 /* ---------- pictures: cartoon cut-outs in a/, everything else drawn by toon.js ---------- */
 const CUT={};'girl boy globe scissors foil wire eraser nail glassc sailship lodestone bottle'.split(' ').forEach(k=>CUT[k]=1);
@@ -3042,7 +3044,7 @@ document.querySelectorAll('#quiz .learn li').forEach((li,i)=>{const h=li.innerHT
 function chapter7(env){
 const{requestAnimationFrame,setTimeout,addEventListener,ResizeObserver,MutationObserver}=env;
 
-const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),calm=document.documentElement.classList.contains('calm');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('')};
 /* ---------- pictures: cartoon cut-outs in a/, everything else drawn by toon.js ---------- */
 const CUT={};'girl boy batt can7 spanner pot7 fisho fishb plank tyre7 train7 foil wire bottle glassc scissors'.split(' ').forEach(k=>CUT[k]=1);
@@ -3328,6 +3330,8 @@ toc.onchange=()=>{const[n,i]=toc.value.split(':').map(Number);open(n,i)};chap.on
 const read=()=>{const m=/^#ch(\d)-(\w+)$/.exec(location.hash);if(!m)return home();const i=(TITLES[m[1]-1]||[]).findIndex(p=>p[0]==m[2]);i<0?home():open(+m[1],i)};
 self.addEventListener('hashchange',read);read();
 }
+
+{const b=document.getElementById('motionb'),off=document.documentElement.classList.contains('calm');b.hidden=!LESSMOTION;b.textContent=off?'Turn on animations':'Animations are on';b.title=off?'This device is set to reduce motion, so animations are off.':'Turn animations off';b.onclick=()=>{try{localStorage.setItem('p3-motion',off?'on':'off')}catch{}location.reload()}}
 </script>
 <div id="ja-copyright" style="position:fixed;right:8px;bottom:6px;z-index:2147483647;font:11px/1.2 system-ui,-apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;pointer-events:none;">© 2027 Jasper Ang</div>
 </body>
