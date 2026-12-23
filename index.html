@@ -764,10 +764,13 @@ html,body{overscroll-behavior:none}
 #look .sz{--b:66px}#look .tile{width:calc(150px*var(--f,1))}#look .bin .in{gap:8px}#look .bin .in span{width:calc(140px*var(--f,1));background:#fff;border-radius:12px;padding:4px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px 10px;position:relative;z-index:2}.cmp div{background:#fff;color:#17312a;border:4px solid #4a2a1f;border-radius:16px;padding:calc(6px*var(--f,1)) 10px;font-weight:700;font-size:max(13px,calc(16px*var(--f,1)));line-height:1.2;display:grid;gap:calc(6px*var(--f,1));text-align:center;align-content:space-between}.cmp div p{display:flex;gap:6px;justify-content:center;margin:0}.cmp button{flex:1;padding:4px 8px;font-size:15px;background:#6d58ad}.cmp .got{background:#e4f6d4}.cmp .got button{opacity:.35}.cmp .got button.on{background:#1f9d4d;opacity:1}
 #missopts button{padding:calc(6px*var(--f,1)) 6px;font-size:max(14px,calc(17px*var(--f,1)))}#missopts .sz{--b:78px}
-#blocktray{min-height:0}#blocktray .tile{padding:4px 14px;font-size:16px}#blocktray .tile b{color:#d81e5b;font:800 24px/1 Grandstander,sans-serif}
+#blocktray{min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}#blocktray .tile{width:auto;padding:4px 4px 6px;border:4px solid #4a2a1f;border-radius:16px;font-size:clamp(12px,1.15vw,15px);line-height:1.15;display:grid;justify-items:center;align-content:start;cursor:grab;min-height:0}#blocktray .tile>b{color:#d81e5b;font:800 calc(34px*var(--f,1))/1.05 Grandstander,sans-serif}#blocktray .tile i svg{width:calc(56px*var(--f,1));height:calc(56px*var(--f,1));margin:0 auto 2px}#blocktray em{font-style:normal;color:#d81e5b;font-size:1.2em}#blocktray .dn{background:#c9f0a8;opacity:1;cursor:default}#blocktray .dn b,#blocktray .dn em{color:#17632f}#block .ctl{padding:8px 10px}#blockhand{position:absolute;left:0;top:0;z-index:8;pointer-events:none}
+.glow{animation:glow 1.1s ease-in-out infinite alternate}@keyframes glow{from{stroke-opacity:.45}to{stroke-opacity:1;fill-opacity:.42}}
+.say{background:#fff;color:#17312a;border:5px solid #4a2a1f;border-radius:20px;padding:calc(12px*var(--f,1)) 18px;display:grid;gap:calc(10px*var(--f,1))}.say h3{font-size:calc(18px*var(--f,1));color:#6d58ad}.say p{font:600 calc(clamp(20px,1.95vw,27px)*var(--f,1))/1.36 Andika,sans-serif}.say u{display:table;text-decoration:none;font:800 calc(15px*var(--f,1))/1.2 Grandstander,sans-serif;border-radius:8px;padding:3px 10px;margin-bottom:4px;color:#fff}.say .same{background:#1f9d4d}.say .diff{background:#6d58ad}.say b{border-radius:7px;padding:0 5px;white-space:nowrap}.wa{background:#ffc9d6}.wb{background:#bfe3ff}.wk{background:#ffe27a;box-shadow:inset 0 -3px 0 #e0a800}.say button{justify-self:start;background:#d81e5b}
+#comp .txt,#save .txt{gap:calc(10px*var(--f,1))}#comp .txt h2,#save .txt h2{font-size:calc(clamp(26px,3vw,40px)*var(--f,1))}#comp .fb,#save .fb{min-height:0}#comp .full>.key,#comp .full>.do,#comp .full>.fb,#comp .one>.do{display:none}.cmp .see{outline:5px solid #ffc400}.cmp [data-see]{cursor:pointer}
 .go{animation:go 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}@keyframes go{to{transform:scale(1.07)}}
 .buzz{animation:buzz 1.6s ease-in-out infinite alternate}@keyframes buzz{from{transform:translate(-14px,8px)}to{transform:translate(16px,-12px)}}
-@media(max-width:599px){#baby .bin>h3{font-size:15px}.cmp{grid-template-columns:1fr}#blocktray .tile{font-size:15px}}
+@media(max-width:599px){#baby .bin>h3{font-size:15px}.cmp{grid-template-columns:1fr}#blocktray{gap:4px}#blocktray .tile{font-size:12px;padding:3px 2px}}
 </style>
 <section class="page sorter" id="baby" data-t="Find my young" style="--c:#d8f0d0"><div class="stage"></div>
 <div class="txt"><h2>Animals have young</h2>
@@ -820,10 +823,11 @@ html,body{overscroll-behavior:none}
 
 <section class="page" id="comp" data-t="Same or different?" style="--c:#e6dffa"><div class="stage"><div class="tabs" id="comptabs"></div><div class="view"><svg id="compbg" viewBox="0 -4 900 370" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><svg id="compart" viewBox="0 -4 900 370" preserveAspectRatio="xMidYMid meet"></svg></div><div class="cmp" id="cmp"></div></div>
 <div class="txt"><h2>Compare two life cycles</h2>
-<p class="key">Look at the <b>number of stages</b> and at the <b>young</b> and the <b>adult</b>.</p>
-<p class="do">Choose “Same” or “Different” for each sentence.</p>
+<p class="key">Use <b>both</b> for the same. Use <b>but</b> for different.</p>
+<p class="do">Choose “Same” or “Different”. Then read how to write it.</p>
+<div class="say" id="compsay" aria-live="polite"></div>
 <div class="fb" id="compfb" aria-live="polite"></div>
-<div class="note"><p><b>Answering in full:</b> “They are similar because both…” and “They are different because…, but….” Always write about both animals.</p><p><b>Watch for:</b> Pupils may write only about one animal, such as “The frog has three stages.”</p><p><b>Ask:</b> Can you find one more thing that is the same and one more that is different?</p></div></div></section>
+<div class="note"><p><b>Read, cover, write:</b> Pupils read the model sentence aloud, cover it, write it in their books and then check.</p><p><b>The colours:</b> Pink is the first animal, blue is the second and yellow is the joining word. Ask pupils to underline their own answers in the same way.</p><p><b>Watch for:</b> Pupils may write about only one animal, such as “The frog has three stages.” A comparing sentence must name both.</p><p><b>Full answer:</b> After all four boxes are green, the button shows one similarity and one difference together.</p></div></div></section>
 
 <section class="page" id="miss" data-t="Complete the life cycle" style="--c:#a9dedd"><div class="stage"><div class="tabs" id="misstabs"></div><div class="view"><svg id="missbg" viewBox="0 8 900 610" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><svg id="missart" viewBox="0 8 900 610" preserveAspectRatio="xMidYMid meet"></svg></div><div class="clues" id="missopts"></div></div>
 <div class="txt"><h2>One stage is missing!</h2>
@@ -832,19 +836,20 @@ html,body{overscroll-behavior:none}
 <div class="fb" id="missfb" aria-live="polite"></div>
 <div class="note"><p><b>Ask:</b> What do the arrows mean? They show the order of the stages.</p><p><b>Watch for:</b> The egg is not always in the same place. Pupils must follow the arrows.</p><p><b>Compare with plants:</b> A flowering plant also has three stages: seed, young plant and adult plant.</p></div></div></section>
 
-<section class="page" id="block" data-t="Stop the mosquitoes" style="--c:#ffe8d9"><div class="stage"><div class="view"><svg id="blockbg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><svg id="blockart" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="ctl"><div class="tray" id="blocktray"></div></div></div>
+<section class="page" id="block" data-t="Stop the mosquitoes" style="--c:#ffe8d9"><div class="stage"><div class="view"><svg id="blockbg" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><svg id="blockart" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet"></svg></div><div class="ctl"><div class="tray" id="blocktray"></div><button id="blockre" hidden>Do it again</button></div><div id="blockhand" hidden aria-hidden="true"></div></div>
 <div class="txt"><h2>No still water, no mosquito eggs</h2>
-<p class="key">Mosquitoes lay eggs in <b>still water</b>. Remove the water to <b>break the life cycle</b>.</p>
-<p class="do">Drag each action to the right place at home.</p>
+<p class="key">Mosquitoes lay eggs in <b>still water</b>. Do the <b>B-L-O-C-K</b> steps to stop them.</p>
+<p class="do">Drag each card, B to K, to its pink box.</p>
 <div class="fb" id="blockfb" aria-live="polite"></div>
-<div class="note"><p><b>B-L-O-C-K:</b> Break up hard soil. Lift and empty flowerpot plates. Overturn pails and wipe their rims. Change water in vases. Keep roof gutters clear and place BTI insecticide.</p><p><b>Safety:</b> Roof gutters and insecticide are jobs for adults.</p><p><b>Dengue:</b> Some mosquitoes, such as <i>Aedes aegypti</i>, spread dengue. When it is warm and wet, mosquitoes breed more quickly.</p><p><b>Ask:</b> Which stages of the mosquito need water? Egg, larva and pupa.</p></div></div></section>
+<div class="note"><p><b>B-L-O-C-K:</b> Break up hardened soil. Lift and empty flowerpot plates. Overturn pails and wipe their rims. Change water in vases. Keep roof gutters clear and place BTI insecticide.</p><p><b>Chant it:</b> Pupils say each letter with an action, such as lifting for L and turning their hands over for O.</p><p><b>Safety:</b> Roof gutters and insecticide are jobs for adults.</p><p><b>Dengue:</b> Some mosquitoes, such as <i>Aedes aegypti</i>, spread dengue. When it is warm and wet, mosquitoes breed more quickly.</p><p><b>Ask:</b> Which stages of the mosquito need water? Egg, larva and pupa.</p></div></div></section>
 
 <section class="page" id="save" data-t="Save the butterflies" style="--c:#bfe8f2"><div class="stage"><div class="view"><svg id="savebg" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><svg id="saveart" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet"></svg></div><div class="ctl" id="savectl"></div></div>
-<div class="txt"><h2>Fewer plants, fewer butterflies</h2>
-<p class="key">Butterflies lay their <b>eggs on plants</b>. Fewer eggs means <b>fewer adults</b>.</p>
-<p class="do">Change the number of plants. What happens to each stage?</p>
+<div class="txt"><h2>What if there are fewer plants?</h2>
+<p class="key">Butterflies lay their <b>eggs on plants</b>. Each stage <b>depends on</b> the one before it.</p>
+<p class="do">Predict first. Watch one life cycle. Then help the butterflies.</p>
+<div class="say" id="savesay" aria-live="polite"></div>
 <div class="fb" id="savefb" aria-live="polite"></div>
-<div class="note"><p><b>Think aloud:</b> Fewer plants, so fewer eggs. Fewer eggs, so fewer larvae. Then fewer pupae and fewer adult butterflies.</p><p><b>What can we do?</b> Grow plants that caterpillars eat, do not pick wild plants, and do not catch butterflies.</p><p><b>About the model:</b> Here every egg grows up. In real life, many eggs and caterpillars are eaten by other animals.</p></div></div></section>
+<div class="note"><p><b>Predict, watch, explain:</b> Stop after the first life cycle. Ask pupils to explain why there are fewer butterflies, using all four stages.</p><p><b>The big idea:</b> Life cycles make sure that living things of the same kind continue to live. If one stage cannot happen, the cycle breaks.</p><p><b>Try zero:</b> Take out every plant. The butterflies die out in this park.</p><p><b>What can we do?</b> Grow the plants that caterpillars eat, do not pick wild plants and do not catch butterflies.</p><p><b>About the model:</b> Here one egg is laid on each plant and every egg grows up. Real butterflies lay many eggs, but many of the young are eaten by other animals.</p></div></div></section>
 
 <style>
 .learn{list-style:none;margin:0;padding:0;display:grid;gap:10px}.learn li{font:600 calc(clamp(20px,1.9vw,26px)*var(--f,1))/1.3 Grandstander,sans-serif;background:var(--soft);border-radius:16px;padding:calc(12px*var(--f,1)) 18px}
@@ -1162,6 +1167,21 @@ const roachS=w=>{const A=w?['#b9713c','#9a5a2e','#cd8a52']:['#e3b27c','#c99462',
 /* tadpole: t = tail, b = back legs, f = front legs */
 const tadS=(t=1,b=0,f=0)=>{const T=lp(6,112,t);return ink(p(`M96 84Q${110+T*.4} 62 ${112+T*.78} 100Q${110+T*.4} 138 96 124Z`,'#a9cf8e')+p(`M104 104H${108+T*.6}`,'none','stroke-opacity=".4" stroke-width="4"'))+(b>0?legsS([`M104 122L${104+30*b} ${122+16*b}L${104+12*b} ${122+34*b}H${104+30*b}`,`M92 126L${92+22*b} ${126+26*b}L${92+2*b} ${126+42*b}H${92+20*b}`],8,'#7fae63'):'')+ink(e(64,104,lp(46,54,f),36,'#8fbf72')+p('M34 124Q64 142 96 122Q70 148 34 124Z','#cfe6b8',N)+e(64,104,lp(46,54,f),36,'none'))+(f>0?legsS([`M56 130L${56-14*f} ${130+18*f}H${56-28*f}`,`M76 134L${76-4*f} ${134+20*f}H${76-20*f}`],7,'#7fae63'):'')+eye(42,96,10)+eye(68,96,10)+blush(32,112,6)+blush(80,112,6)+smile(54,110,6,3.5)};
 const jelly=(x,y,r)=>c(x,y,r,'#e4f5fb',`stroke="${OUT}" stroke-width="3.5" fill-opacity=".92"`)+c(x+r*.1,y+r*.1,r*.36,'#3b3433')+c(x-r*.42,y-r*.42,r*.18,'#fff');
+/* one drawing that goes smoothly from tadpole to frog. t = tail, b = back legs, f = front legs, m = body shape (0 tadpole to 1 frog). Feet at y = 186 when m = 1 */
+const frogM=(t,b,f,m)=>{const L=(a,z)=>lp(a,z,m),A=mixc('#8fbf72','#8fd653',m),B=mixc('#7fae63','#74bd45',m),P=mixc('#cfe6b8','#eef5b0',m),bx=L(66,92),by=L(104,130),rx=L(46,50),ry=L(36,47),T=lp(0,112,t);let s='';
+if(t>.02)s+=ink(p(`M${bx+rx*.66} ${by-ry*.55}Q${bx+rx*.8+T*.4} ${by-ry*1.15*(.4+.6*t)} ${bx+rx*.8+T*.85} ${by-4}Q${bx+rx*.8+T*.4} ${by+ry*(.35+.6*t)} ${bx+rx*.66} ${by+ry*.55}Z`,mixc('#a9cf8e',A,m)));
+/* far back leg and front leg */
+const fx=L(74,66),fy=L(132,150),toe=(x,y,k)=>`M${x} ${y}l${-15*k} 4M${x} ${y}l${-9*k} 9M${x} ${y}l${2*k} 9`;
+if(b>.02)s+=legsS([`M${bx+rx*.5} ${by+ry*.5}L${bx+rx*.5+L(20,34)*b} ${by+ry*.5+L(18,14)*b}L${bx+rx*.5+L(4,10)*b} ${by+ry*.5+L(34,32)*b}H${bx+rx*.5+L(20,30)*b}`],L(7,10),B);
+if(f>.02)s+=legsS([`M${fx+L(4,26)} ${fy}L${fx+L(0,24)} ${fy+L(18,36)*f}h${-L(14,14)*f}`],L(7,9),B);
+s+=ink(`<g transform="rotate(${-L(0,24)} ${bx} ${by})">${e(bx,by,rx,ry,A)}</g>`);
+if(b>.02)s+=(m>.05?ink(`<g transform="rotate(${L(0,-18)} ${bx+30} ${by+22})">${e(bx+30,by+22,30*m,25*m,B)}</g>`):'')+legsS([`M${bx+L(26,40)} ${by+L(24,38)}L${bx+L(26,40)+L(22,8)*b} ${by+L(24,38)+L(24,8)*b}L${bx+L(26,40)-L(2,30)*b} ${by+L(24,38)+L(42,17)*b}H${bx+L(26,40)-L(-16,48)*b}`],L(8,10),B);
+if(f>.02)s+=legsS([`M${fx} ${fy}L${fx-L(8,8)*f} ${fy+L(20,34)*f}h${-L(16,16)*f}`],L(8,10),A);
+/* head: grows out of the body, then the eyes move up on top */
+const hx=L(66,62),hy=L(104,92),hr=46.5,hy2=36.5,ex=[L(42,36),L(68,84)],ey=[L(96,62),L(96,62)],er=20*Math.min(1,m*1.4);s+=ink((m>.03?[0,1].map(i=>c(ex[i],ey[i],er,A)).join(''):'')+e(hx,hy,hr,hy2,A))+(m>.03?[0,1].map(i=>c(ex[i],ey[i],Math.max(0,er-2.2),A)).join(''):'')+e(hx,hy,hr-2.2,hy2-2.2,A);s+=`<path d="M${hx-hr*.62} ${hy+hy2*.62}Q${hx} ${hy+hy2*.98} ${hx+hr*.6} ${hy+hy2*.62}Q${hx+hr*.3} ${hy+hy2*L(1.1,1.0)} ${hx} ${hy+hy2*L(1.1,1.0)}Q${hx-hr*.3} ${hy+hy2*1.0} ${hx-hr*.62} ${hy+hy2*.62}Z" fill="${P}"/>`;
+return s+ex.map((x,i)=>eye(x,ey[i],L(10,13))).join('')+blush(L(32,30),L(112,102),L(6,8))+blush(L(80,94),L(112,102),L(6,8))+smile(L(54,62),L(110,98),L(6,10),3.8)};
+const jellyT=(x,y,r,k)=>c(x,y,r,'#e4f5fb',`stroke="${OUT}" stroke-width="3.5" fill-opacity=".92"`)+(k>.02?`<path d="M${x} ${y+2}q${r*.55*k} ${-r*.3*k} ${r*.85*k} ${r*.1}" stroke="#5d7a4b" stroke-width="${r*.22}" fill="none" stroke-linecap="round"/>`:'')+e(x,y+2,r*.36+r*.1*k,r*.36,mixc('#3b3433','#5d7a4b',k))+c(x-r*.42,y-r*.42,r*.18,'#fff');
+const eggsT=k=>[[70,70],[104,58],[136,74],[52,102],[86,96],[120,100],[152,108],[66,134],[100,132],[134,138],[90,160],[122,164]].map(q=>jellyT(q[0],q[1],21,k)).join('');
 /* mosquito larva: hangs head down from the water surface */
 const wrigS=k=>{const b=[[118,30],[112+k*10,58],[96-k*14,84],[92+k*16,112],[84-k*10,138]];return rope(`M118 30L${132} 6`,6,'#a5794f',4)+rope('M'+b.map(q=>q.join(' ')).join('L'),17,'#d8a56e',4.5)+b.slice(0,4).map((q,i)=>{const n=b[i+1],x=(q[0]+n[0])/2,y=(q[1]+n[1])/2;return`<path d="M${x-15} ${y-3}l-9 -6M${x+15} ${y-3}l9 -6" stroke="${OUT}" stroke-width="3.5" stroke-linecap="round"/><path d="M${x-8} ${y}h16" stroke="${OUT}" stroke-opacity=".5" stroke-width="3"/>`}).join('')+`<g transform="translate(${84-k*10} 160)">${ink(e(0,0,30,26,'#e6b988'))}${eye(-11,-2,7)}${eye(11,-2,7)}${blush(-20,9,4.5)}${blush(20,9,4.5)}${smile(0,9,4.5,3)}</g>`};
 Object.assign(D,{
@@ -1180,6 +1200,15 @@ badpot:()=>'',
 });delete D.badpot;
 /* mosquito with six legs and a long mouth, facing left */
 D.mozzie=()=>ink(p('M84 74C40 20 78 6 104 40C116 58 110 72 102 78Z','#dff3fb','fill-opacity=".92"')+p('M106 72C116 14 160 10 156 42C152 64 128 76 112 78Z','#dff3fb','fill-opacity=".92"'))+legsS(['M78 104L54 124L44 186H34','M90 108L78 136L80 188H70','M106 108L118 134L112 188H122'],4,'#6b5d66')+legsS(['M84 106L64 130L58 184H48','M98 110L98 138L96 188H106','M112 106L140 122L150 180H162'],4,'#6b5d66')+[[49,150],[79,160],[115,160],[61,156],[97,162],[145,150]].map(q=>`<path d="M${q[0]-4} ${q[1]}h8" stroke="#fff" stroke-width="7"/>`).join('')+ink(p('M100 82Q150 78 188 124Q150 126 100 108Z','#8b7a86')+p('M124 86L118 110M144 94L138 116M162 106L158 120','none','stroke="#fff" stroke-width="6"')+c(92,92,22,'#6b5d66')+c(56,88,26,'#8b7a86')+p('M36 106L8 142','none')+p('M48 64Q44 46 30 42M64 64Q66 46 56 36','none'))+eye(48,86,8)+eye(68,86,8)+blush(40,99,5)+blush(75,99,5)+smile(57,99,5,3);
+
+/* small pictures for the five B-L-O-C-K actions */
+Object.assign(D,{
+bkB:()=>potS(92,186,1.05,'#d8b48c',0)+ink(p('M60 92l20 6l14-8l22 9','none','stroke-width="5"'))+rope('M150 20L112 76',10,'#e5a162',4)+ink(p('M98 66L128 86L108 100Q92 96 84 84Z','#cbd4e2')),
+bkL:()=>ink(e(100,160,78,16,'#ef9a5c'))+`<g transform="translate(100 128)">${potS(0,0,.95,'#8a5a3c',0)}</g>`+ink(p('M30 118V74M14 90L30 72L46 90M170 118V74M154 90L170 72L186 90','none','stroke="#1f9d4d" stroke-width="10"')),
+bkO:()=>ink(p('M52 176L66 84H140L154 176Z','#ff8080')+e(103,84,37,8,'#ffa0a0'))+ink(p('M40 60Q100 8 162 56M162 56l-4-24M162 56l-25 0','none','stroke="#1f9d4d" stroke-width="10"')),
+bkC:()=>rope('M96 100L80 48',7,'#8ccf6a',4)+rope('M104 100L122 44',7,'#8ccf6a',4)+`<g transform="translate(78 44)">${bloom(27,'#c3a5ee',0)}</g><g transform="translate(124 40)">${bloom(27,'#ff9fc0',0)}</g>`+ink(p('M66 92H134L148 184H52Z','#e6f6fd')+p('M58 128H142L148 184H52Z','#8fd0fb')),
+bkK:()=>ink(p('M10 100H190V134Q190 146 178 146H22Q10 146 10 134Z','#a9b4c6'))+ink(p('M46 74H154','none','stroke="#1f9d4d" stroke-width="10"')+p('M132 54L154 74L132 94','none','stroke="#1f9d4d" stroke-width="10"'))+put(28,92,-60,leafS(44,20,'#c9a24e'))+`<path d="M34 122q16-8 32 0t32 0 32 0 32 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`
+});
 
 </script>
 <script>
@@ -1225,7 +1254,7 @@ const st=g.querySelector('.stage'),tx=g.querySelector('.txt'),nt=g.querySelector
 one(st,()=>st.scrollHeight>st.clientHeight+1||[...st.querySelectorAll('.bin,.eater,.clues,.q,.tray,.bins')].some(e=>e.scrollHeight>e.clientHeight+3));
 one(tx,()=>tx.offsetHeight>room||tx.scrollWidth>tx.clientWidth+1);
 if(S.notes)one(nt,()=>nt.scrollHeight>nt.clientHeight+1)}
-let fq=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(()=>fit(fresh))};
+let fq=0,fr=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fr=fr||fresh;fq=requestAnimationFrame(()=>{const k=fr;fr=0;fit(k)})};
 const fitMO=new MutationObserver(()=>fitSoon());
 document.querySelectorAll('.txt,#tray,#bins,#clues,#q,#foods').forEach(e=>fitMO.observe(e,{childList:true,subtree:true,characterData:true}));
 document.fonts?.ready.then(()=>fitSoon(1));
@@ -1438,7 +1467,7 @@ const st=g.querySelector('.stage'),tx=g.querySelector('.txt'),nt=g.querySelector
 one(st,()=>st.scrollHeight>st.clientHeight+1||[...st.querySelectorAll('.bin,.eater,.clues,.q,.tray,.bins')].some(e=>e.scrollHeight>e.clientHeight+3));
 one(tx,()=>tx.offsetHeight>room||tx.scrollWidth>tx.clientWidth+1);
 if(S.notes)one(nt,()=>nt.scrollHeight>nt.clientHeight+1)}
-let fq=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(()=>fit(fresh))};
+let fq=0,fr=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fr=fr||fresh;fq=requestAnimationFrame(()=>{const k=fr;fr=0;fit(k)})};
 const fitMO=new MutationObserver(()=>fitSoon());
 document.querySelectorAll('.txt,.sorter .stage,#clues,#q,#mn,#remtray').forEach(e=>fitMO.observe(e,{childList:true,subtree:true,characterData:true}));
 document.fonts?.ready.then(()=>fitSoon(1));
@@ -1650,7 +1679,7 @@ const st=g.querySelector('.stage'),tx=g.querySelector('.txt'),nt=g.querySelector
 one(st,()=>st.scrollHeight>st.clientHeight+1||[...st.querySelectorAll('.bin,.eater,.clues,.q,.tray,.bins')].some(e=>e.scrollHeight>e.clientHeight+3));
 one(tx,()=>tx.offsetHeight>room||tx.scrollWidth>tx.clientWidth+1);
 if(S.notes)one(nt,()=>nt.scrollHeight>nt.clientHeight+1)}
-let fq=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(()=>fit(fresh))};
+let fq=0,fr=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fr=fr||fresh;fq=requestAnimationFrame(()=>{const k=fr;fr=0;fit(k)})};
 const fitMO=new MutationObserver(()=>fitSoon());
 document.querySelectorAll('.txt,.sorter .stage,#jobopts,#q').forEach(e=>fitMO.observe(e,{childList:true,subtree:true,characterData:true}));
 document.fonts?.ready.then(()=>fitSoon(1));
@@ -1862,7 +1891,7 @@ const st=g.querySelector('.stage'),tx=g.querySelector('.txt'),nt=g.querySelector
 one(st,()=>st.scrollHeight>st.clientHeight+1||[...st.querySelectorAll('.bin,.eater,.clues,.q,.tray,.bins')].some(e=>e.scrollHeight>e.clientHeight+3));
 one(tx,()=>tx.offsetHeight>room||tx.scrollWidth>tx.clientWidth+1);
 if(S.notes)one(nt,()=>nt.scrollHeight>nt.clientHeight+1)}
-let fq=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(()=>fit(fresh))};
+let fq=0,fr=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fr=fr||fresh;fq=requestAnimationFrame(()=>{const k=fr;fr=0;fit(k)})};
 const fitMO=new MutationObserver(()=>fitSoon());
 document.querySelectorAll('.txt,.sorter .stage,#comesopts,#ringctl,#q').forEach(e=>fitMO.observe(e,{childList:true,subtree:true,characterData:true}));
 document.fonts?.ready.then(()=>fitSoon(1));
@@ -2038,9 +2067,9 @@ const st=g.querySelector('.stage'),tx=g.querySelector('.txt'),nt=g.querySelector
 one(st,()=>st.scrollHeight>st.clientHeight+1||[...st.querySelectorAll('.bin,.eater,.clues,.q,.tray,.bins')].some(e=>e.scrollHeight>e.clientHeight+3));
 one(tx,()=>tx.offsetHeight>room||tx.scrollWidth>tx.clientWidth+1);
 if(S.notes)one(nt,()=>nt.scrollHeight>nt.clientHeight+1)}
-let fq=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(()=>fit(fresh))};
+let fq=0,fr=0;const fitSoon=fresh=>{cancelAnimationFrame(fq);fr=fr||fresh;fq=requestAnimationFrame(()=>{const k=fr;fr=0;fit(k)})};
 const fitMO=new MutationObserver(()=>fitSoon());
-document.querySelectorAll('.txt,.sorter .stage,#missopts,#threectl,#fourctl,#cmp,#blocktray,#q').forEach(e=>fitMO.observe(e,{childList:true,subtree:true,characterData:true}));
+document.querySelectorAll('.txt,.sorter .stage,#missopts,#threectl,#fourctl,#cmp,#compsay,#savesay,#blocktray,#q').forEach(e=>fitMO.observe(e,{childList:true,subtree:true,characterData:true}));
 document.fonts?.ready.then(()=>fitSoon(1));
 
 /* drag, or tap then tap */
@@ -2117,12 +2146,20 @@ frog:['Tadpole and frog',1,['A <b>tadpole</b> has a tail and no legs. It does no
 mosq:['Wriggler and mosquito',1,['A <b>wriggler</b> has no legs and no wings.','Does a wriggler have legs or wings?']],roach:['Nymph and cockroach',0,['The <b>nymph</b> has the same shape as the adult, but no wings.','Look at the body, the legs and the feelers.']],beet:['Mealworm and beetle',1,['A <b>mealworm</b> is long and thin. The beetle has a hard, round body.','Compare the shapes of their bodies.']]}});
 
 /* ---------- tadpole to frog ---------- */
-const TD=[[0,'<b>Frog eggs</b> are laid in water. The jelly keeps them safe and wet.','Eggs'],[14,'A <b>tadpole</b> hatches. It has a tail and swims in the water.','Tadpole'],[36,'Its <b>back legs</b> grow first.','Tadpole with back legs'],[56,'Its <b>front legs</b> grow. Its tail gets shorter.','Tadpole with four legs'],[84,'The <b>adult frog</b> has no tail. It can live on land and in water.','Adult frog']];let td=0;
+const TD=[[0,'<b>Frog eggs</b> are laid in water. Look closely at the black dots. What is happening?','Eggs'],[26,'<b>Tadpoles hatch.</b> Each one has a tail and swims in the water.','Tadpole'],[56,'<b>Back legs</b> start to grow. It still has a long tail.','Tadpole: back legs grow'],[82,'<b>Front legs</b> start to grow too.','Tadpole: front legs grow'],[104,'<b>Its tail gets shorter.</b> Its body and mouth change shape.','Tail gets shorter'],[136,'<b>Only a little tail is left.</b> It can climb out of the water.','Almost a frog'],[164,'<b>The adult frog has no tail.</b> It can live on land and in water.','Adult frog']];let td=0;const tpl=player();
 $('tadbg').innerHTML=field(-50,-120)+`<path d="M-1500 250q30-16 60 0${'t60 0'.repeat(38)}Q800 300 820 420T900 2000H-1500Z" fill="#8fd0fb"/><path d="M-1500 250q30-16 60 0${'t60 0'.repeat(34)}" fill="none" stroke="#fff" stroke-width="7"/><path d="M-1500 2000V590Q100 550 420 596Q600 610 712 570V2000Z" fill="#ffe9c0"/><path d="M640 262Q800 226 1000 236V2000H700Q720 420 640 262Z" fill="#d9a867" stroke="${OUT}" stroke-width="6"/><path d="M640 262Q800 226 2600 236V270Q900 262 660 292Z" fill="#a9d66f" stroke="${OUT}" stroke-width="5"/>`+[90,170,560].map((x,i)=>`<path d="M${x} 600q-22-54 0-100t0-${70+i*20}" fill="none" stroke="#5cc9b5" stroke-width="15" stroke-linecap="round"/>`).join('');
-const tadArt=()=>{const v=td,q=k01(v,14,84),b=k01(v,34,50),f=k01(v,54,68),t=1-k01(v,56,83),k=lp(.7,1.35,q),x=lp(150,470,k01(v,14,80)),y=lp(330,280,k01(v,60,84))+Math.sin(v/5)*14*(1-k01(v,60,80)),hop=k01(v,86,100);let s='';if(v<14)s=`<g transform="translate(${150} ${262})"><svg width="170" height="170" viewBox="-4 -4 208 208">${D.frogeggs()}</svg></g>`;else if(v<84)s=(v<24?`<g opacity="${1-k01(v,14,24)}"><svg x="150" y="262" width="170" height="170" viewBox="-4 -4 208 208">${D.frogeggs()}</svg></g>`:'')+`<g transform="translate(${x} ${y}) scale(${k})">${tadS(t,b,f)}</g>`;else s=at('frog',lp(470,690,hop),lp(170,54,hop)-Math.sin(hop*Math.PI)*90,210);
+const tadArt=()=>{const v=td;let s='';
+/* everything changes little by little: v runs from 0 to 200 */
+const egg=k01(v,2,26),hat=k01(v,24,40),b=k01(v,54,86),f=k01(v,80,108),t=lp(.35,1,k01(v,24,44))*(1-k01(v,102,162)),m=k01(v,96,164),k=lp(.55,1.12,k01(v,26,120))+.38*k01(v,120,196);
+if(v<46)s+=`<g opacity="${1-k01(v,34,46)}"><svg x="150" y="262" width="180" height="180" viewBox="-4 -4 208 208">${eggsT(egg)}</svg></g>`;
+if(v>=24){const up=k01(v,122,168),x=lp(lp(200,430,k01(v,26,118)),706,up),y=lp(lp(350,400,k01(v,26,118)),246-186*k+100*k,Math.sin(up*Math.PI/2))+Math.sin(v/7)*9*(1-up);s+=`<g opacity="${hat}" transform="translate(${x-66*k} ${y-104*k+(1-up)*0}) rotate(${-10*Math.sin(up*Math.PI)} ${66*k} ${120*k}) scale(${k})">${frogM(t,b,f,m)}</g>`}
 const a=TD.filter(p=>v>=p[0]).pop();$('tadart').innerHTML=s+tag(450,44,a[2],Math.max(200,a[2].length*17+50),'#ffe27a',32)};
-$('tadctl').innerHTML='<label for="tdr"><b>Grow</b></label><input type="range" id="tdr" min="0" max="100" value="0">';
-$('tdr').oninput=e=>{td=+e.target.value;tadArt();tell('tadfb',TD.filter(p=>td>=p[0]).pop()[1],td>=84?'good':'');if(td>=100)done('tad')};resets.push(()=>{td=0;$('tdr').value=0;tadArt();tell('tadfb',TD[0][1])});
+$('tadctl').innerHTML='<button id="tdp">Play</button><label for="tdr"><b>Grow</b></label><input type="range" id="tdr" min="0" max="200" value="0">';
+const tadSet=v=>{td=v;$('tdr').value=v;tadArt();const h=TD.filter(p=>td>=p[0]).pop();if($('tadfb').dataset.at!=h[0]){$('tadfb').dataset.at=h[0];tell('tadfb',h[1],td>=164?'good':'')}if(td>=198)done('tad')};
+const tadStop=()=>{tpl.stop();$('tdp').textContent='Play';$('tdp').dataset.on=''};
+$('tdr').oninput=e=>{tadStop();tadSet(+e.target.value)};
+$('tdp').onclick=()=>{if($('tdp').dataset.on)return tadStop();const a=td>=198?0:td;$('tdp').textContent='Stop';$('tdp').dataset.on=1;tpl.go((200-a)*95,q=>tadSet(lerp(a,200,q)),tadStop)};
+resets.push(()=>{tadStop();$('tadfb').dataset.at='';tadSet(0)});
 
 /* ---------- moulting ---------- */
 let mo=0,me=0,mb=0;const mp=player(),MZ=[.9,1.2,1.55,1.95,2.4];
@@ -2156,16 +2193,38 @@ if(a=='feed'&&!lar){shake(e.target);return tell('raisefb',rs?'<b>The pupa does n
 rb=1;raiseUI();tell('raisefb',{feed:'Munch, munch, munch...',wait:rs?'<b>Shh...</b> Its body is changing inside.':'Waiting for the egg to hatch...',fly:'Off it goes!'}[a]);rpl.go(a=='wait'&&rs?4200:a=='fly'?3600:1700,q=>raiseArt(q),()=>{rb=0;if(a!='fly')rs++;raiseArt();raiseUI();raiseSay();if(rs==6)done('raise')})};
 resets.push(()=>{rpl.stop();rb=rs=0;raiseArt();raiseUI();raiseSay()});
 
-/* ---------- compare ---------- */
-const CPR={a:{n:'Frog and grasshopper',p:['frog','ghop'],q:[['The number of stages',1,'Both have three stages.','Count the stages in each circle.'],['Does the young look like the adult?',0,'A tadpole does not look like the adult, but a grasshopper nymph does.','Look at the tadpole. Then look at the nymph.'],['The adult lays eggs',1,'Both adults lay eggs.','Look for the eggs in each circle.'],['Where the young lives',0,'A tadpole lives in water, but a grasshopper nymph lives on land.','Where does a tadpole live?']]},
-b:{n:'Frog and mosquito',p:['frog','mosq'],q:[['The number of stages',0,'The frog has three stages, but the mosquito has four.','Count the stages in each circle.'],['Does the young look like the adult?',1,'Both young do not look like the adults.','Look at the tadpole. Then look at the wriggler.'],['Where the young lives',1,'Both live in water.','Where do a tadpole and a wriggler live?'],['Is there a pupa?',0,'The mosquito has a pupa, but the frog does not.','Look for the pupa in each circle.']]},
-c:{n:'Mosquito and beetle',p:['mosq','beet'],q:[['The number of stages',1,'Both have four stages.','Count the stages in each circle.'],['Where the larva lives',0,'A mosquito larva lives in water, but a mealworm lives on land.','Where does a wriggler live?'],['Does the pupa eat?',1,'Both pupae do not eat.','What do you know about a pupa?'],['Does the larva look like the adult?',1,'Both larvae do not look like the adults.','Compare each larva with its adult.']]}};
-let ck='a',cs={};
-function compDraw(){const m=CPR[ck],o=cs[ck]??={};tabs('comp',CPR,ck,k=>Object.keys(cs[k]||{}).length==4);$('compart').innerHTML=m.p.map((k,i)=>`<g transform="translate(${i?456:18} 62) scale(.475)"><rect x="6" y="-42" width="888" height="664" rx="50" fill="#fff" fill-opacity=".75" stroke="${OUT}" stroke-width="9"/>${ring(AN[k],{shown:()=>1})}</g>`+tag(i?670:232,30,AN[k].n,290,i?'#c9f0a8':'#ffb8cc',28)).join('');
-$('cmp').innerHTML=m.q.map((q,i)=>{const g=o[i];return`<div class="${g?'got':''}">${q[0]}<p>${['Same','Different'].map((t,j)=>`<button data-i="${i}" data-j="${j}" class="${g&&(1-q[1])==j?'on':''}" ${g?'disabled':''}>${t}</button>`).join('')}</p></div>`}).join('')}
-const compAsk=()=>tell('compfb',Object.keys(cs[ck]).length==4?'All done. Choose another pair.':'Look at both circles before you choose.');
-$('cmp').onclick=e=>{const{i,j}=e.target.dataset;if(i==null)return;const q=CPR[ck].q[i];if(+j!=1-q[1]){shake(e.target);return tell('compfb',`<b>Look again.</b> ${q[3]}`,'try')}cs[ck][i]=1;compDraw();const all=Object.keys(CPR).every(k=>Object.keys(cs[k]||{}).length==4);tell('compfb',`<b>${q[1]?'Same.':'Different.'}</b> ${q[2]}${all?' <b>You compared all three pairs!</b>':''}`,'good');if(all)done('comp')};
-onTab('comp',k=>{ck=k;compDraw();compAsk()});resets.push(()=>{cs={};ck='a';compDraw();compAsk()});
+/* ---------- compare: big model answers ---------- */
+/* in the sentences [a ...] is the first animal, [b ...] the second and [k ...] a joining word */
+const say=t=>t.replace(/\[([abk]) ([^\]]+)\]/g,'<b class="w$1">$2</b>');
+const CPR={a:{n:'Frog and grasshopper',p:['frog','ghop'],q:[
+['Number of stages',1,'[k Both] the [a frog] and the [b grasshopper] have three stages in their life cycles.','Count the stages in each circle.'],
+['Does the young look like the adult?',0,'The young of the [a frog] does not look like the adult, [k but] the young of the [b grasshopper] looks like the adult.','Look at the tadpole. Then look at the nymph.'],
+['How the life cycle starts again',1,'[k Both] the adult [a frog] and the adult [b grasshopper] lay eggs.','Look for the eggs in each circle.'],
+['Where the young lives',0,'The young of the [a frog] lives in water, [k but] the young of the [b grasshopper] lives on land.','Where does a tadpole live?']],
+full:['[k both] have three stages.','the young of the [a frog] does not look like the adult, [k but] the young of the [b grasshopper] looks like the adult.']},
+b:{n:'Frog and mosquito',p:['frog','mosq'],q:[
+['Number of stages',0,'The [a frog] has three stages in its life cycle, [k but] the [b mosquito] has four stages.','Count the stages in each circle.'],
+['Does the young look like the adult?',1,'[k Both] the young of the [a frog] and the young of the [b mosquito] do not look like the adults.','Look at the tadpole. Then look at the wriggler.'],
+['Where the young lives',1,'[k Both] the young of the [a frog] and the young of the [b mosquito] live in water.','Where do a tadpole and a wriggler live?'],
+['Is there a pupa?',0,'The [a frog] does not have a pupa stage, [k but] the [b mosquito] has a pupa stage.','Look for the pupa in each circle.']],
+full:['the young of [k both] animals do not look like the adults.','the [a frog] has three stages, [k but] the [b mosquito] has four stages.']},
+c:{n:'Mosquito and beetle',p:['mosq','beet'],q:[
+['Number of stages',1,'[k Both] the [a mosquito] and the [b mealworm beetle] have four stages in their life cycles.','Count the stages in each circle.'],
+['Where the larva lives',0,'The larva of the [a mosquito] lives in water, [k but] the larva of the [b mealworm beetle] lives on land.','Where does a wriggler live?'],
+['Does the pupa eat?',1,'[k Both] the pupa of the [a mosquito] and the pupa of the [b mealworm beetle] do not eat.','What do you know about a pupa?'],
+['Does the larva look like the adult?',1,'[k Both] the larva of the [a mosquito] and the larva of the [b mealworm beetle] do not look like the adults.','Compare each larva with its adult.']],
+full:['[k both] have four stages.','the larva of the [a mosquito] lives in water, [k but] the larva of the [b mealworm beetle] lives on land.']}};
+let ck='a',cs={},cl=-1;
+function compDraw(){const m=CPR[ck],o=cs[ck]??={};tabs('comp',CPR,ck,k=>Object.keys(cs[k]||{}).length==4);$('compart').innerHTML=m.p.map((k,i)=>`<g transform="translate(${i?456:18} 62) scale(.475)"><rect x="6" y="-42" width="888" height="664" rx="50" fill="#fff" fill-opacity=".75" stroke="${OUT}" stroke-width="9"/>${ring(AN[k],{shown:()=>1})}</g>`+tag(i?670:232,30,AN[k].n,290,i?'#bfe3ff':'#ffc9d6',28)).join('');
+$('cmp').innerHTML=m.q.map((q,i)=>{const g=o[i];return`<div class="${g?'got':''} ${g&&cl==i?'see':''}" ${g?`data-see="${i}"`:''}>${q[0]}<p>${['Same','Different'].map((t,j)=>`<button data-i="${i}" data-j="${j}" class="${g&&(1-q[1])==j?'on':''}" ${g?'disabled':''}>${t}</button>`).join('')}</p></div>`}).join('')}
+/* the writing card */
+function sayCard(){const tx=$('comp').querySelector('.txt');tx.classList.toggle('full',cl==9);tx.classList.toggle('one',cl>=0&&cl<9);const m=CPR[ck],o=cs[ck],n=Object.keys(o).length,[A,B]=m.p.map(k=>AN[k].n.toLowerCase());let h;if(cl==9)h=`<h3>Full answer</h3><p><u class="same">Similar</u>${say('The life cycles are [k similar because] '+m.full[0])}</p><p><u class="diff">Different</u>${say('They are [k different because] '+m.full[1])}</p>`;
+else if(cl>=0){const q=m.q[cl];h=`<h3>Write it like this</h3><p><u class="${q[1]?'same':'diff'}">${q[1]?'Similar':'Different'}</u>${say(q[2])}</p>`}
+else h=`<h3>How to write it</h3><p><u class="same">Similar</u>${say(`[k Both] the [a ${A}] and the [b ${B}] …`)}</p><p><u class="diff">Different</u>${say(`The [a ${A}] …, [k but] the [b ${B}] …`)}</p>`;
+$('compsay').innerHTML=h+(n==4?`<button id="fullb">${cl==9?'Hide full answer':'See a full answer'}</button>`:'');if(n==4)$('fullb').onclick=()=>{cl=cl==9?-1:9;compDraw();sayCard();fitSoon(1)}}
+const compAsk=()=>tell('compfb',Object.keys(cs[ck]).length==4?'Tap a green box to read its sentence again.':'Look at both circles. Choose “Same” or “Different”.');
+$('cmp').onclick=e=>{const{i,j}=e.target.dataset;if(i==null||e.target.disabled){const d=e.target.closest('[data-see]');if(d){cl=+d.dataset.see;compDraw();sayCard();fitSoon(1)}return}const q=CPR[ck].q[i];if(+j!=1-q[1]){shake(e.target);return tell('compfb',`<b>Look again.</b> ${q[3]}`,'try')}cs[ck][i]=1;cl=+i;compDraw();sayCard();fitSoon(1);const n=Object.keys(cs[ck]).length,all=Object.keys(CPR).every(k=>Object.keys(cs[k]||{}).length==4);tell('compfb',`<b>${q[1]?'Yes, it is the same!':'Yes, it is different!'}</b> ${all?'You compared all three pairs!':n==4?'Now see a full answer.':'Read the sentence aloud.'}`,'good');if(all)done('comp')};
+onTab('comp',k=>{ck=k;cl=-1;compDraw();sayCard();compAsk()});resets.push(()=>{cs={};ck='a';cl=-1;compDraw();sayCard();compAsk()});
 
 /* ---------- complete the life cycle ---------- */
 const MS={a:{n:'1',p:'frog',t:0,q:1,o:[['gnymph','Nymph'],['tadpole','Tadpole'],['caterpillar','Caterpillar']]},b:{n:'2',p:'bfly',t:0,q:2,o:[['mpupa','Mosquito pupa'],['tadpole','Tadpole'],['chrysalis','Butterfly pupa']]},c:{n:'3',p:'chicken',t:1,q:0,o:[['nestegg','Chicken egg'],['frogeggs','Frog eggs'],['leafegg','Butterfly eggs']]},d:{n:'4',p:'mosq',t:2,q:1,o:[['mealworm','Mealworm'],['caterpillar','Caterpillar'],['wriggler','Wriggler']]},e:{n:'5',p:'beet',t:1,q:3,o:[['roach','Cockroach'],['beetle','Beetle'],['mozzie','Mosquito']]}};let hk='a',hd=new Set;const hp=player();
@@ -2178,7 +2237,9 @@ if(!calm){let last=-1;const S=n*2+1;hp.go(S*620,q=>{const j=Math.min(S-1,Math.fl
 onTab('miss',k=>{hk=k;missShow();missSay()});resets.push(()=>{hd=new Set;hk='a';missShow();missSay()});
 
 /* ---------- stop the mosquitoes ---------- */
-const BLK={B:['reak hard soil',250,452,'Hard soil lets water collect on top. Loose soil lets it drain away.','Look for a pot with hard, dry soil.'],L:['ift the plate',452,508,'Empty the water in the plate under the flower pot.','Look for a plate under a flower pot.'],O:['verturn the pail',640,472,'A pail that is upside down cannot collect rainwater.','Look for a pail with water in it.'],C:['hange the water',800,392,'Fresh water washes away any mosquito eggs in the vase.','Look for a vase of flowers.'],K:['eep it clear',470,150,'A clear roof gutter lets the rainwater flow away.','Look up! Leaves can block the gutter on the roof.']};let bl={};
+const BLK={B:['reak up hard soil','Hard soil','Water collects on top of hard soil. Loose soil lets it drain away.'],L:['ift and empty plates','Plate','No more water in the plate under the flower pot.'],O:['verturn pails','Pail','A pail that is upside down cannot collect rainwater.'],C:['hange water in vases','Vase','Fresh water washes away any mosquito eggs in the vase.'],K:['eep roof gutters clear','Roof gutter','A clear gutter lets the rainwater flow away.']},BO=['B','L','O','C','K'];let bl={},bseen=0;
+/* where each action goes: box x, y, width, height, then its name label */
+const BZ={B:[92,452,156,126],L:[262,392,176,186],O:[494,392,156,186],C:[676,330,208,248],K:[60,132,784,92]};
 $('blockbg').innerHTML=field(-50,0);
 const wat=(x,y,rx,ry)=>e(x,y,rx,ry,'#7cc4f2',`stroke="${OUT}" stroke-width="4"`)+`<path d="M${x-rx*.5} ${y}q${rx*.25}-5 ${rx*.5} 0t${rx*.5} 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
 function blockArt(){const B=bl;let s=ink(p('M110 190H790V424H110Z','#fff7e3')+p('M70 176L450 34L830 176Z','#e58a7a')+rr(180,230,120,104,8,'#cdeefb')+p('M240 230V334M180 282H300','none','stroke-width="5"')+rr(360,232,110,192,8,'#b98258')+c(448,334,6,'#ffd45e'),6);
@@ -2193,18 +2254,49 @@ s+=B.O?ink(p('M520 556L534 470H610L624 556Z','#ff8080')+e(572,470,38,8,'#ffa0a0'
 /* vase on a table */
 s+=ink(p('M690 470H880V488H690ZM708 488V566M862 488V566','#d98a4f','stroke-width="8"'),6)+[[770,376,'#c3a5ee'],[800,362,'#ff9fc0']].map(q=>rope(`M788 430L${q[0]} ${q[1]}`,6,'#8ccf6a',3.5)+`<g transform="translate(${q[0]} ${q[1]})">${bloom(24,q[2],0)}</g>`).join('')+ink(p('M764 416H812L822 470H754Z',B.C?'#dff6ff':'#c9d8a8','fill-opacity=".92"'),5)+(B.C?`<path d="M838 420v24M826 432h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`:'');
 const M=[[150,120],[330,372],[520,330],[700,110],[660,404]].slice(0,5-Object.keys(B).length);s+=M.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="buzz" style="animation-delay:${-i*.5}s">${art('mozzie','x="-34" y="-34" width="68" height="68"')}</g></g>`).join('');
-const Z={B:[170,520,86],L:[350,500,96],O:[572,500,82],C:[790,440,92],K:[470,176,130]},LP={B:[62,480],L:[262,426],O:[480,430],C:[702,372],K:[600,140]};s+=Object.keys(BLK).map(k=>`<g data-drop="${k}" tabindex="0" role="button" aria-label="${{B:'Pot with hard soil',L:'Plate under a flower pot',O:'Pail',C:'Vase',K:'Roof gutter'}[k]}" style="cursor:pointer">${k=='K'?`<rect x="60" y="130" width="780" height="90" fill="#0000"/>`:`<ellipse cx="${Z[k][0]}" cy="${Z[k][1]}" rx="${Z[k][2]}" ry="${k=='C'?104:92}" fill="#0000"/>`}<circle cx="${LP[k][0]}" cy="${LP[k][1]}" r="27" fill="${B[k]?'#1f9d4d':'#fff'}" stroke="${OUT}" stroke-width="5" ${B[k]?'':'stroke-dasharray="9 7"'}/><text x="${LP[k][0]}" y="${LP[k][1]+13}" text-anchor="middle" ${F} font-size="38" fill="${B[k]?'#fff':'#d81e5b'}">${B[k]?k:'?'}</text></g>`).join('');
-$('blockart').innerHTML=s;picked=null;const l=['O','K','B','C','L'].filter(k=>!B[k]);$('blocktray').innerHTML=l.map(k=>`<button class="tile word" data-k="${k}"><b>${k}</b>${BLK[k][0]}</button>`).join('')||'<button id="blockre">Do it again</button>';$('blocktray').querySelectorAll('.tile').forEach(t=>draggable(t,blockDrop));if(!l.length)$('blockre').onclick=blockReset}
-function blockDrop(el,z){const k=el.dataset.k,d=z.dataset.drop;if(bl[d])return;if(k!=d){shake(el);return tell('blockfb',`<b>Not there.</b> ${BLK[k][4]}`,'try')}bl[k]=1;blockArt();fitSoon(1);const n=5-Object.keys(bl).length;tell('blockfb',`<b>${k+BLK[k][0]}.</b> ${BLK[k][3]}${n?'':' <b>B-L-O-C-K! No water, no eggs, no mosquitoes!</b>'}`,'good');if(!n)done('block')}
-const blockReset=()=>{bl={};blockArt();fitSoon(1);tell('blockfb','There are mosquitoes everywhere! Can you find five places with still water?')};zone($('blockart').closest('.stage'),blockDrop);resets.push(blockReset);
+s+=BO.map(k=>{const[x,y,w,h]=BZ[k],g=B[k];return`<g data-drop="${k}" class="spot" ${g?'':'tabindex="0" role="button"'} aria-label="${BLK[k][1]}" style="cursor:pointer"><rect class="${g?'':'glow'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="#fff" fill-opacity="${g?0:.18}" stroke="${g?'#1f9d4d':'#d81e5b'}" stroke-width="6" ${g?'':'stroke-dasharray="16 11"'}/>${k=='K'?tag(450,104,BLK[k][1],220,g?'#c9f0a8':'#fff',28):tag(x+w/2,602,BLK[k][1],w<170?154:176,g?'#c9f0a8':'#fff',27)}${g?`<circle cx="${x+w-4}" cy="${y+4}" r="27" fill="#1f9d4d" stroke="#fff" stroke-width="5"/><text x="${x+w-4}" y="${y+17}" text-anchor="middle" ${F} font-size="36" fill="#fff">${k}</text>`:''}</g>`}).join('');
+$('blockart').innerHTML=s;picked=null;$('blocktray').innerHTML=BO.map(k=>`<button class="tile ${B[k]?'dn':''}" data-k="${k}" ${B[k]?'disabled':''}><b>${k}</b><i>${art('bk'+k)}</i><span><em>${k}</em>${BLK[k][0]}</span></button>`).join('');$('blocktray').querySelectorAll('.tile:not(.dn)').forEach(t=>draggable(t,blockDrop));$('blockre').hidden=Object.keys(B).length<5}
+const blockNext=()=>BO.find(k=>!bl[k]);
+function blockDrop(el,z){const k=el.dataset.k,d=z.dataset.drop;bseen=1;if(bl[d])return;if(k!=d){shake(el);return tell('blockfb',`<b>Not there.</b> Read the action again: <b>${k+BLK[k][0]}</b>. Which place has that name?`,'try')}bl[k]=1;blockArt();fitSoon(1);const n=blockNext();tell('blockfb',`<b>${k+BLK[k][0]}.</b> ${BLK[k][2]}${n?` Next: <b>${n}</b>.`:' <b>B-L-O-C-K! No water, no eggs, no mosquitoes!</b>'}`,'good');if(!n)done('block')}
+const blockReset=()=>{bl={};bseen=0;blockArt();fitSoon(1);tell('blockfb','Start with <b>B</b>. Drag the card onto the box with a pink dotted line. Or tap the card, then tap the box.')};$('blockre').onclick=blockReset;zone($('blockart').closest('.stage'),blockDrop);resets.push(blockReset);
+$('blocktray').addEventListener('pointerdown',()=>{bseen=1;$('blockhand').hidden=true});
+/* a hand shows how to drag, until pupils try it themselves */
+$('blockhand').innerHTML=`<svg viewBox="0 0 100 110" width="76" height="84">${ink(p('M40 8Q50 0 56 10V46Q66 40 70 50Q80 46 82 56Q92 54 92 66V82Q90 104 66 104H54Q40 102 32 88L14 62Q12 50 24 54L40 68Z','#ffdcc0'),6)}</svg>`;
+function handDemo(){setTimeout(handDemo,4200);const H=$('blockhand'),pg=$('block');if(bseen||calm||!H.animate||!pg.classList.contains('on')||Object.keys(bl).length)return;const st=pg.querySelector('.stage').getBoundingClientRect(),a=$('blocktray').querySelector('[data-k=B]').getBoundingClientRect(),b=$('blockart').querySelector('[data-drop=B] rect').getBoundingClientRect(),P=(r)=>[(r.left+r.width*.5-st.left)/zoomK-30,(r.top+r.height*.45-st.top)/zoomK],[x,y]=P(a),[X,Y]=P(b);H.hidden=false;H.animate([{transform:`translate(${x}px,${y}px) scale(1.15)`,opacity:0},{transform:`translate(${x}px,${y}px) scale(1.15)`,opacity:1,offset:.12},{transform:`translate(${x}px,${y}px) scale(.95)`,opacity:1,offset:.24},{transform:`translate(${X}px,${Y}px) scale(.95)`,opacity:1,offset:.76},{transform:`translate(${X}px,${Y}px) scale(1.15)`,opacity:1,offset:.88},{transform:`translate(${X}px,${Y}px) scale(1.15)`,opacity:0}],{duration:3000,easing:'ease-in-out'}).onfinish=()=>{H.hidden=true}}
+setTimeout(handDemo,900);
 
-/* ---------- save the butterflies ---------- */
-let sv=3,sn={};$('savebg').innerHTML='<rect x="-1500" y="-1500" width="4000" height="4000" fill="#bfe8f2"/><path d="M-1500 566H2500V3000H-1500Z" fill="#a9d66f"/>'+puff(90,70,.7)+puff(740,60,.6);D.hostp=()=>rope('M100 190V70',9,'#8ccf6a')+[[150,-16,58],[112,-24,50],[82,-34,38]].map(q=>put(100,q[0],q[1],leafS(q[2]*1.3,q[2]*.56))+put(100,q[0],q[1],leafS(q[2]*1.3,q[2]*.56,'#76b858'),1)).join('')+put(100,72,-90,leafS(40,22,'#b5e08e'));
-const SC=[['hostp','Plants',96],['leafegg','Eggs',80],['caterpillar','Larvae',88],['chrysalis','Pupae',86],['butterfly','Adults',88]];
-const saveArt=()=>{$('saveart').innerHTML=SC.map(([k,t,z],i)=>{const x=94+i*178;return ink(rr(x-78,84,156,470,24,i%2?'#fffdf0':'#fff','fill-opacity=".85"'),6)+[...Array(sv)].map((_,j)=>`<g class="pop">${art(k,`x="${x-z/2}" y="${462-j*90}" width="${z}" height="86" preserveAspectRatio="xMidYMax meet"`)}</g>`).join('')+tag(x,592,t,150,'#ffe27a',30)+(i<4?`<path d="M${x+82} 320h12m-8-9l9 9l-9 9" fill="none" stroke="${OUT}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`:'')}).join('')+tag(450,40,sv==1?'1 plant':sv+' plants',200,sv<3?'#ffb8cc':'#c9f0a8',36)};
-const saveSay=()=>tell('savefb',sv==5?'<b>Many plants!</b> More eggs are laid, so there are more butterflies.':sv==1?'<b>Oh no!</b> There is only one plant. Fewer eggs, fewer larvae, fewer pupae and fewer butterflies.':sv==0?'':'Try only 1 plant. Then try 5 plants.',sv==5?'good':sv==1?'try':'');
-$('savectl').innerHTML='<label for="svr"><b>Plants</b></label><input type="range" id="svr" min="1" max="5" step="1" value="3">';$('svr').oninput=e=>{const v=+e.target.value;if(v==sv)return;sv=v;sn[v]=1;saveArt();saveSay();if(sn[1]&&sn[5]){tell('savefb',(sv==5?'<b>More plants, more butterflies!</b>':sv==1?'<b>Fewer plants, fewer butterflies.</b>':'<b>Plants matter!</b>')+' We can help by growing the plants that caterpillars eat.','good');done('save')}};
-resets.push(()=>{sv=3;sn={};$('svr').value=3;saveArt();saveSay()});
+/* ---------- save the butterflies: predict, watch, plant, watch again ---------- */
+D.hostp=()=>rope('M100 194V60',10,'#8ccf6a')+[[156,-14,64],[116,-22,58],[82,-34,44]].map(q=>put(100,q[0],q[1],leafS(q[2]*1.3,q[2]*.56))+put(100,q[0],q[1],leafS(q[2]*1.3,q[2]*.56,'#76b858'),1)).join('')+put(100,66,-90,leafS(44,24,'#b5e08e'));
+$('savebg').innerHTML=field(-50,0)+puff(90,120,.7)+puff(760,110,.6);
+const PX=i=>86+i*146,PY=470,SKY=[[120,190],[300,150],[470,205],[640,150],[790,205],[210,262],[560,270]];
+let sg=[0,0,0,1,0,0],sa=4,sph='ask',spr=null,srd=0,sh=[],sbz=0;const spl=player();
+const SC=['Plants','Eggs','Larvae','Pupae','Adults'];
+const fly=(x,y,z,f=0,o=1)=>o<=0?'':`<g transform="translate(${x} ${y}) scale(${1-.4*Math.abs(Math.sin(f))} 1)" opacity="${o}">${art('butterfly',`x="${-z/2}" y="${-z/2}" width="${z}" height="${z}"`)}</g>`;
+/* u = 0 to 5: lay eggs, eggs, larvae, pupae, adults */
+function saveArt(u=-1){const on=sg.map((v,i)=>v?i:-1).filter(i=>i>=0),n=on.length;let s='';
+s+=sg.map((v,i)=>{const x=PX(i);return`<g data-plot="${i}" ${sph=='plant'?'tabindex="0" role="button" style="cursor:pointer"':''} aria-label="${v?'Plant':'Empty soil'}"><ellipse cx="${x}" cy="${PY+4}" rx="58" ry="17" fill="#a5653a" stroke="${OUT}" stroke-width="5"/>${v?art('hostp',`x="${x-80}" y="${PY-158}" width="160" height="160"`):sph=='plant'?`<circle class="glow" cx="${x}" cy="${PY-40}" r="30" fill="#fff" stroke="#d81e5b" stroke-width="6" stroke-dasharray="11 8"/><path d="M${x-13} ${PY-40}h26M${x} ${PY-53}v26" stroke="#d81e5b" stroke-width="7" stroke-linecap="round"/>`:''}<rect x="${x-70}" y="${PY-160}" width="140" height="180" fill="#0000"/></g>`}).join('');
+const lay=u<0?0:k01(u,0,.45)*(1-k01(u,.6,1)),gone=u<0?0:k01(u,1.05,1.7);
+/* old butterflies fly down to the plants, lay eggs, then die */
+if(gone<1)for(let i=0;i<sa;i++){const[X,Y]=SKY[i],tg=n?on[i%n]:-1,x=tg<0?X+Math.sin(Math.max(0,u)*7+i)*46:lerp(X,PX(tg)+(i>=n?46*(i%2?1:-1):0),lay),y=tg<0?Y+Math.sin(Math.max(0,u)*5+i)*20:lerp(Y,PY-(i>=n?235:178),lay);s+=fly(x,y,86,u<0?0:u*34+i,1-gone)+(u>.1&&u<1&&i>=n?`<text x="${x+34}" y="${y-30}" ${F} font-size="46" fill="#d81e5b">?</text>`:'')}
+if(u>=.45)on.forEach((p,j)=>{const x=PX(p),e0=k01(u,.45,.75),lv=k01(u,2,2.25)*(1-k01(u,3,3.2)),pu=k01(u,3,3.25)*(1-k01(u,4.25,4.5)),ad=k01(u,4.25,5);
+if(u<2.2)s+=ink(c(x-38,PY-60,11*e0*(1-k01(u,2,2.2)),'#fff3b0'),4);
+if(lv>0){const z=lerp(44,92,k01(u,2,2.9));s+=`<g opacity="${lv}" transform="translate(${x-8} ${PY-46}) scale(${1+Math.sin(u*50)*.04} 1)">${art('caterpillar',`x="${-z/2}" y="${-z*.62}" width="${z}" height="${z*.62}" preserveAspectRatio="xMidYMax meet"`)}</g>`}
+if(pu>0)s+=`<g opacity="${pu}" transform="translate(${x+30} ${PY-92}) rotate(${Math.sin(u*40)*4*k01(u,3.9,4.2)})">${art('chrysalis','x="-32" y="0" width="64" height="92" preserveAspectRatio="xMidYMin meet"')}</g>`;
+if(ad>0){const[X,Y]=SKY[j];s+=fly(lerp(x+30,X,ad),lerp(PY-60,Y,ad),lerp(40,86,Math.min(1,ad*2)),ad<1?u*34:0)}});
+/* the chain of numbers fills in as each stage happens */
+const st=u<0?(sph=='end'?5:1):u<.5?1:u<2?2:u<3?3:u<4.3?4:5;s+=SC.map((t,i)=>{const x=92+i*179,show=i<st;return`<rect x="${x-72}" y="518" width="144" height="98" rx="20" fill="${show?(i==st-1&&u>=0?'#ffe27a':'#fff'):'#ffffff99'}" stroke="${OUT}" stroke-width="6" ${show?'':'stroke-dasharray="13 9"'}/><text x="${x}" y="566" text-anchor="middle" ${F} font-size="46" fill="${n?'#17312a':'#d81e5b'}">${show?n:'?'}</text><text x="${x}" y="601" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="25" fill="#17312a">${t}</text>${i<4?`<path d="M${x+80} 567h13m-8-10l10 10l-10 10" fill="none" stroke="${OUT}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`:''}`}).join('');
+$('saveart').innerHTML=s+tag(450,44,u<0?(sph=='end'?`Butterflies: ${sh[sh.length-1][0]} → ${sh[sh.length-1][1]}`:`Butterflies now: ${sa}`):['The adults look for plants','The old butterflies die','The larvae eat the leaves','The pupae do not eat','New adults come out'][Math.min(4,u<1?0:Math.floor(u))],u<0?330:440,u<0&&sph=='end'?(sa<sh[sh.length-1][0]?'#ffb8cc':'#c9f0a8'):'#ffe27a',32)}
+const cnt=()=>sg.filter(Boolean).length;
+function saveUI(){$('savectl').innerHTML=sph=='ask'?['More','The same','Fewer'].map((t,i)=>`<button data-g="${i}">${t}</button>`).join(''):sph=='run'?'<button disabled>Watch the life cycle...</button>':sph=='plant'?`<button data-a="go" ${cnt()==1&&srd==1?'disabled':''}>Start the next life cycle</button>`:sa?'<button data-a="plant">'+(srd==1?'Help the butterflies':'Change the plants')+'</button>':'<button data-a="re">Start again</button>'}
+/* big because-sentence, the same style as page 8 */
+const chain=(w,v)=>`<p>${say(`There are [k ${w} plants], so [k ${w} eggs] are laid.`)}</p><p>${say(`Then there are [k ${w} larvae], [k ${w} pupae] and [k ${w} adult butterflies].`)}</p>`;
+const saveCard=()=>{const l=sh[sh.length-1];$('savesay').innerHTML=!l?'<h3>The problem</h3><p>The other plants in this park were cut down. Only <b class="wa">1 plant</b> is left for <b class="wa">4 butterflies</b>.</p>':sph=='plant'?'<h3>Your turn to help</h3><p>Butterflies lay eggs on plants. How many plants do they need?</p>':l[1]==0?'<h3>What happened?</h3><p>There are <b class="wk">no plants</b>, so <b class="wk">no eggs</b> are laid. These butterflies have <b class="wk">died out</b> in this park.</p>':l[1]==l[0]?'<h3>What happened?</h3><p>There are enough plants, so this kind of butterfly <b class="wk">continues to live</b> here.</p>':`<h3>What happened?</h3>${chain(l[1]<l[0]?'fewer':'more')}`};
+const saveShow=()=>{saveArt();saveUI();saveCard();fitSoon(1)};
+function saveRun(){const b=sa,n=cnt();sph='run';srd++;saveUI();let last=-1;spl.go(calm?1:15000,q=>{const u=q*5;saveArt(Math.min(4.999,u));const i=Math.min(4,Math.floor(u));if(i!=last){last=i;tell('savefb',[n?`There ${n==1?'is <b>1 plant</b>':`are <b>${n} plants</b>`}. In this park, <b>1 egg</b> is laid on each plant.`:'<b>There are no plants.</b> Where can they lay their eggs?',`The adults get old and die. <b>${n} egg${n==1?'':'s'}</b> ${n==1?'is':'are'} left.`,'The eggs hatch into larvae.','Each larva becomes a pupa.','Each pupa becomes an adult butterfly.'][i])}},()=>{sh.push([b,n]);sa=n;sph='end';saveShow();const good=n>=4;tell('savefb',srd==1?`<b>${spr==2?'You were right!':'Look!'}</b> There were 4 butterflies. Now there ${n==1?'is only 1':'are '+n}.`:n==0?'<b>Oh no!</b> No plants, no eggs and no butterflies.':n>b?`<b>You did it!</b> There were ${b}. Now there are ${n} butterflies.`:n<b?`There were ${b}. Now there ${n==1?'is':'are'} only ${n}. They need more plants.`:'The number stays the same.',n<b?'try':'good');if(srd>1&&good)done('save')})}
+$('savectl').onclick=e=>{const{g,a}=e.target.dataset;if(g!=null){spr=+g;saveRun()}else if(a=='plant'){sph='plant';saveShow();tell('savefb','Tap the soil to put in a plant. Tap a plant to take it out.')}else if(a=='go')saveRun();else if(a=='re')saveReset()};
+const plot=e=>{const p=e.target.closest('[data-plot]');if(!p||sph!='plant')return;const i=+p.dataset.plot;sg[i]=sg[i]?0:1;saveArt();saveUI();const n=cnt();tell('savefb',`<b>${n} plant${n==1?'':'s'}.</b> ${n>4?'Lots of places to lay eggs!':n==0?'Where will they lay their eggs?':'Add more, or start the life cycle.'}`)};
+$('saveart').addEventListener('click',plot);$('saveart').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();plot(e)}});
+const saveReset=()=>{spl.stop();sg=[0,0,0,1,0,0];sa=4;sph='ask';spr=null;srd=0;sh=[];saveShow();tell('savefb','<b>Predict:</b> After one life cycle, will there be more butterflies, the same number, or fewer?')};resets.push(saveReset);
 
 /* ---------- quiz ---------- */
 const Q=[['How many stages are there in the life cycle of a frog?',['Two','Three','Four'],1,'The stages are the egg, the young and the adult.'],['Which young animal looks like its adult?',['Tadpole','Caterpillar','Grasshopper nymph'],2,'A grasshopper nymph has the same shape as the adult, but it has no wings.'],['Which stage comes after the larva of a butterfly?',['Pupa','Egg','Adult'],0,'The order is egg, larva, pupa and adult.'],['Which sentence about a pupa is true?',['It lays eggs','It does not eat','It flies away'],1,'A pupa does not eat. Its body is changing into an adult.'],['Why does a young insect moult?',['It is too hot','It wants a new colour','It is growing bigger'],2,'Its outer skin cannot stretch, so it sheds the skin to grow.'],['How are the life cycles of a mosquito and a mealworm beetle the same?',['Both have four stages','Both larvae live in water','Both have three stages'],0,'Both have an egg, a larva, a pupa and an adult.'],['Ali pours away the water in a flowerpot plate. How does this help?',['The flower grows faster','Mosquitoes cannot lay eggs there','Butterflies can drink there'],1,'Mosquitoes lay their eggs in still water. No water means no eggs.'],['Does the life cycle of a chicken start with the egg or the hen?',['The egg','The hen','It has no start or end'],2,'A life cycle repeats again and again. There is no first or last stage.']];
