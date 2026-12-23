@@ -41,7 +41,7 @@ The book has no log-in, tracking or adverts. Progress is saved only on the devic
 
 ## Credits
 
-© 2026 Jasper Ang
+© 2027 Jasper Ang
 
 - Some of the characters and objects were made with Canva. All other drawings are original to this book.
 - Fonts: [Andika](https://software.sil.org/andika/) and [Grandstander](https://github.com/Etcetera-Type-Co/Grandstander), under the SIL Open Font License 1.1.
