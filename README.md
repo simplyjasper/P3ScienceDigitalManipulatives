@@ -33,6 +33,7 @@ To add a new chapter later, upload the new `index.html` over the old one. The li
 - **iPad:** open the link in Safari, choose **Share**, then **Add to Home Screen**. The book gets its own icon, named P3 Science, and opens without the browser bars.
 - **Offline:** the pictures, fonts and activities are all inside `index.html`, so a downloaded copy works without the internet.
 - **Go straight to a page:** add its name to the link, for example `#ch1-water`, `#ch2-fungi`, `#ch3-strong`, `#ch4-mango`, `#ch5-raise`, `#ch6-pull` or `#ch7-crane`.
+- **Next button:** it moves through the parts of a page first. **Next activity** appears only when the page is finished. To jump ahead, use the page menu at the top.
 - **Next class:** on the last page of each chapter, choose **Start this chapter again** to clear the progress on that device.
 
 ## Privacy
