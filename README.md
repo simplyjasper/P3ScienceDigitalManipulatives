@@ -8,8 +8,9 @@ An interactive science book for Primary 3 pupils, made for an iPad held sideways
 - **Chapter 4: Life cycles of plants** (10 activities), including a mango tree that grows from seed to fruit, a plant to measure and a seed bank
 - **Chapter 5: Life cycles of animals** (12 activities), including seven animals to compare, a nymph that moults, a butterfly to raise and a home to make safe from mosquitoes
 - **Chapter 6: Properties of magnets** (12 activities), including materials to test, magnets that attract, repel and float, and a compass to sail by
+- **Chapter 7: Making and using magnets** (13 activities), including a nail to magnetise, an electromagnet to build, fair tests to plan and fix, a scrapyard crane, a floating train and a fishing game to design
 
-Every chapter ends with a 10-question quiz. A picture explains each answer
+Every chapter ends with a 10-question quiz. A picture explains each answer.
 
 Pupils drag, tap, sort and test their way through each idea. Every page has teacher notes with questions to ask and common mistakes to watch for.
 
@@ -31,7 +32,7 @@ To add a new chapter later, upload the new `index.html` over the old one. The li
 
 - **iPad:** open the link in Safari, choose **Share**, then **Add to Home Screen**. The book then opens without the browser bars.
 - **Offline:** the pictures, fonts and activities are all inside `index.html`, so a downloaded copy works without the internet.
-- **Go straight to a page:** add its name to the link, for example `#ch1-water`, `#ch2-fungi`, `#ch3-strong`, `#ch4-mango`, `#ch5-raise` or `#ch6-pull`.
+- **Go straight to a page:** add its name to the link, for example `#ch1-water`, `#ch2-fungi`, `#ch3-strong`, `#ch4-mango`, `#ch5-raise`, `#ch6-pull` or `#ch7-crane`.
 - **Next class:** on the last page of each chapter, choose **Start this chapter again** to clear the progress on that device.
 
 ## Privacy
