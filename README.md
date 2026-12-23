@@ -17,7 +17,7 @@ Pupils drag, tap, sort and test their way through each idea. Every page has teac
 ## Put it online with GitHub Pages
 
 1. Create a new repository on GitHub. On a free account, choose **Public**.
-2. Choose **Add file**, then **Upload files**. Add `index.html` and `README.md`, then choose **Commit changes**.
+2. Choose **Add file**, then **Upload files**. Add `index.html`, `manifest.webmanifest`, `README.md` and the `icons` folder, then choose **Commit changes**.
 3. Open **Settings**, then **Pages**.
 4. Under **Branch**, choose `main` and `/ (root)`, then choose **Save**.
 5. Wait a few minutes and refresh the page. The link to your book appears at the top.
@@ -30,7 +30,7 @@ To add a new chapter later, upload the new `index.html` over the old one. The li
 
 ## Use it in class
 
-- **iPad:** open the link in Safari, choose **Share**, then **Add to Home Screen**. The book then opens without the browser bars.
+- **iPad:** open the link in Safari, choose **Share**, then **Add to Home Screen**. The book gets its own icon, named P3 Science, and opens without the browser bars.
 - **Offline:** the pictures, fonts and activities are all inside `index.html`, so a downloaded copy works without the internet.
 - **Go straight to a page:** add its name to the link, for example `#ch1-water`, `#ch2-fungi`, `#ch3-strong`, `#ch4-mango`, `#ch5-raise`, `#ch6-pull` or `#ch7-crane`.
 - **Next class:** on the last page of each chapter, choose **Start this chapter again** to clear the progress on that device.
